@@ -69,3 +69,6 @@ export class Scheduler implements IScheduler {
 // TODO: Implement Resource Manager
 // TODO: Implement Permission Manager
 // TODO: Implement State Manager
+
+export * from './dependency/index';
+

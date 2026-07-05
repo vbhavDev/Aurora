@@ -15,3 +15,5 @@ export * from './services/ServiceToken';
 export * from './services/IServiceDescriptor';
 export * from './services/IServiceRegistry';
 export * from './services/IScheduler';
+export * from './dependency/index';
+

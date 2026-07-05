@@ -159,10 +159,64 @@ If a lifecycle manager is integrated via the public `ILifecycle` interface:
 
 ---
 
+---
+
+## Dependency Injection Provider Model
+
+The Dependency Injection Provider Model provides the strongly-typed metadata, lifetime descriptors, and structural validation rules that will govern the future Dependency Injection system. It does *not* contain resolution or constructor injection logic, acting purely as the descriptive foundation for how services are declared, configured, and validated.
+
+### Architecture
+
+```mermaid
+classDiagram
+    class IProvider {
+        +InjectionIdentifier token
+        +ServiceLifetime lifetime
+        +DependencyDescriptor[] dependencies
+        +ProviderMetadata metadata
+    }
+    class ValueProvider {
+        +any useValue
+    }
+    class ClassProvider {
+        +Constructor useClass
+    }
+    class FactoryProvider {
+        +Function useFactory
+    }
+    class AliasProvider {
+        +InjectionIdentifier useExisting
+    }
+
+    IProvider <|-- ValueProvider
+    IProvider <|-- ClassProvider
+    IProvider <|-- FactoryProvider
+    IProvider <|-- AliasProvider
+```
+
+### Lifetimes (`ServiceLifetime`)
+* **`Singleton`**: A single instance is constructed and shared globally across the container.
+* **`Transient`**: A new instance is created every time the dependency is requested.
+* **`Scoped`**: Reserved for future scoped request and window/plugin context hierarchies.
+* **`Value`**: The provider returns a pre-constructed static value (no instantiation occurs).
+* **`Factory`**: The provider delegates instantiation to a custom execution factory function.
+
+### Strong-Typed Tokens (`InjectionToken`)
+Instead of prone-to-collision string identifiers, dependency lookup utilizes typed `InjectionToken<T>` classes. These tokens wrap a unique, local runtime Symbol, preventing namespace collision between different sub-systems or third-party plugins while carrying type argument verification down to the compiler.
+
+### Validation Utilities
+The model provides strict validation helpers to verify provider registrations before resolving them:
+* **`validateToken(token)`**: Ensures the token is a valid `ServiceToken`, `InjectionToken`, or a class constructor. Rejects strings and functions without prototypes.
+* **`validateDescriptor(desc)`**: Verifies dependency descriptor structures (correct token, boolean type optional/lazy/collection flags).
+* **`validateProvider(provider)`**: Confirms the provider has a valid token, lifetime, exactly one creation strategy (value, factory, class, or alias), and structurally validates all nested dependencies and metadata fields.
+
+---
+
 ## Future Integrations
 
-- **Dependency Injection (DI)**: A lightweight, compile-time DI container will layer on top of the Service Registry, using it as the underlying service provider catalog without altering the registry's core design.
+- **Dependency Injection (DI)**: A lightweight, compile-time DI container will layer on top of the Service Registry, using the **Dependency Injection Provider Model** to build dependency graphs, resolve object instances, and enforce lifetimes.
 - **Event Bus**: The internal callback observer system in `LifecycleManager` will eventually bridge to the global pub/sub Event Bus to broadcast lifecycle and registry events system-wide.
 - **Logging**: Service registration and disposal events will report metrics to the Logger module.
 - **Scheduler**: Transition intervals and service registry diagnostics will coordinate with scheduler tasks.
+
 

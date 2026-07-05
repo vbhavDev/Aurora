@@ -21,3 +21,11 @@ Unified API contracts, types, and interfaces representing foundational Aurora sy
 - `IService`
 - `IServiceRegistry`
 - `IScheduler`
+
+### Dependency Injection Provider Model
+- `ServiceLifetime` — Enum defining `Singleton`, `Transient`, `Scoped`, `Value`, and `Factory` lifetimes.
+- `InjectionToken` — Strongly-typed token class utilizing symbols for collision avoidance.
+- `DependencyDescriptor` — Represents a dependency's token, optional/lazy flags, and collections.
+- `ProviderMetadata` — Extensible descriptor metadata (tags, version, priority, etc.).
+- `IProvider` / `ValueProvider` / `ClassProvider` / `FactoryProvider` / `AliasProvider` — Creation strategies.
+
