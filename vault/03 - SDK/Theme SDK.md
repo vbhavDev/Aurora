@@ -7,43 +7,24 @@ updated: 2026-07-05
 tags:
   - sdk
   - theme
-  - design
 ---
 
 # Theme SDK
 
 ## Purpose
-Provide developers and designers with tools to create, validate, and package custom [[Theme|Themes]] for the Aurora platform.
+Expose color tokens configurations, font builders, and animation schedules definitions to theme designers.
 
 ## Scope
-Covers token structures, compilation pipelines, dynamic dark/light mode switches, and asset bundling strategies.
+CSS variable mapping targets and manifest formats.
 
 ## Responsibilities
-- Define JSON/CSS structures for all design tokens.
-- Ensure components render correctly when design variables change.
-- Provide styling overrides for core and custom [[Desktop Component|Desktop Components]].
-
-## Key Concepts
-- **Design Tokens**: Standardizing typography, colors, shadows, and spacing.
-- **Dynamic CSS Variables**: Allowing on-the-fly theme switching without reloading the interface.
-
-```mermaid
-graph LR
-    TSDK[Theme SDK] -->|Compiles| CSS[CSS Custom Properties]
-    CSS -->|Applied to| COMP[Desktop Component]
-    CSS -->|Refreshed on| EV[Theme Event]
-```
-
-## Internal Links
-- [[Theme]]
-- [[Color System]]
-- [[Typography]]
-- [[Motion Design]]
+- Validate theme tokens structures against schemas.
+- Compile token variables to standard CSS properties.
+- Organize assets (wallpapers, fonts, icons) in target bundles.
 
 ## Future Expansion
-- Interactive CSS-to-Token exporter GUI.
-- Dynamic wallpaper engine integration using [[Wallpaper Engine]] shaders.
+- Dynamic color-swapping builder preview tool.
 
 ## References
-- [[UX Principles]]
-- [[Package Format]]\n
+- [[Theme System]]
+- [[Package Format]]

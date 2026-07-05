@@ -7,69 +7,40 @@ updated: 2026-07-05
 tags:
   - architecture
   - platform
-  - cross-platform
 ---
 
 # Platform Layer
 
+## Overview
+The Platform Layer acts as the abstraction interface between the core Aurora engine and the target host Operating System (Windows, Linux, macOS).
+
 ## Purpose
-
-Define how Aurora abstracts operating system differences behind a unified platform API.
-
-## Scope
-
-Covers the abstraction strategy for Windows, Linux, and macOS. Does not cover platform-specific implementation details.
+Prevent the [[Kernel]] and [[Runtime]] from invoking platform-specific APIs directly, ensuring that the engine code remains OS-agnostic and highly portable.
 
 ## Responsibilities
+- Abstract OS window management (layering, window anchoring, desktop placement).
+- Bridge native platform APIs (system notifications, shortcut keys, device hooks).
+- Manage file system operations and secure directories.
+- Provide uniform access to hardware diagnostics (CPU, RAM, GPU metrics).
 
-- Provide a unified API surface for desktop integration
-- Abstract window management, tray, notifications, and system events
-- Handle platform-specific rendering surface creation
-- Manage native file system and process APIs
-
-## Platform Abstraction
+## Architecture
+The Platform Layer exposes unified interfaces that resolve to native implementation backends depending on the target OS compiling environment.
 
 ```mermaid
-graph TB
-    CORE[Aurora Core] --> PAL[Platform Abstraction Layer]
-    PAL --> WIN[Windows Module]
-    PAL --> LIN[Linux Module]
-    PAL --> MAC[macOS Module]
-
-    WIN --> WINAPI[Win32 / WinRT]
-    LIN --> X11[X11 / Wayland]
-    MAC --> COCOA[Cocoa / AppKit]
+graph TD
+    PLAT[Platform Interface] -->|Windows| WinAPI[Win32 / User32]
+    PLAT -->|Linux| X11[X11 / Wayland / D-Bus]
+    PLAT -->|macOS| Cocoa[Cocoa / AppKit]
 ```
 
-## Key Concepts
-
-### Abstraction Boundaries
-
-| Capability | Windows | Linux | macOS |
-|-----------|---------|-------|-------|
-| Window management | Win32 | X11 / Wayland | AppKit |
-| System tray | Shell_NotifyIcon | StatusNotifier | NSStatusItem |
-| Notifications | WNS / Toast | libnotify | UNUserNotification |
-| File watchers | ReadDirectoryChanges | inotify | FSEvents |
-| GPU surface | DirectX / ANGLE | EGL / GLX | Metal / OpenGL |
-
-### Platform Respect
-
-Aurora follows the [[Aurora Philosophy]] principle of **Platform Respect** — adapting to each OS's conventions rather than forcing uniformity. This includes honouring system themes, accessibility settings, and input methods.
-
-### Native Bindings
-
-Platform-specific functionality is exposed through Node.js native addons, keeping the core TypeScript codebase platform-agnostic.
+## Core Concepts
+- **OS-Agnostic Abstraction**: The core engine compiles against identical function signatures regardless of the compiler targets.
+- **Native Anchoring**: Hooking into OS-specific window managers to mount render surfaces underneath standard desktop applications.
 
 ## Future Expansion
+- Support for mobile companion rendering hooks.
 
-- ChromeOS support evaluation
-- Wayland-first Linux support
-- ARM architecture support (Apple Silicon, Snapdragon)
-
-## References
-
+## Related Notes
 - [[System Architecture]]
-- [[Aurora Philosophy]]
+- [[Runtime Architecture]]
 - [[Window Manager]]
-- [[Security Model]]

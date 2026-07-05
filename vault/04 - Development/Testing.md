@@ -7,44 +7,21 @@ updated: 2026-07-05
 tags:
   - development
   - testing
-  - quality
 ---
 
 # Testing
 
 ## Purpose
-Outline the testing strategy and requirements to ensure high stability across the Aurora core and extensions.
+Outline the testing levels, benchmark methods, and platform validation targets.
 
 ## Scope
-Covers unit tests, integration tests, end-to-end testing, visual regression testing, and platform-specific tests.
+Unit, integration, visual regression, and performance benchmark suites.
 
 ## Responsibilities
-- Establish unit testing targets for all Core code.
-- Validate interaction behavior using end-to-end framework testing.
-- Track performance budgets under real-world conditions.
-
-## Key Concepts
-- **Cross-Platform Testing**: Executing build test matrix on Windows, Linux, and macOS.
-- **Visual Baseline Testing**: Comparing component renders against reference screenshots.
-
-```mermaid
-graph TD
-    TEST[Test Suite] --> UNIT[Unit Tests - Vitest]
-    TEST --> E2E[Integration - Playwright]
-    TEST --> PERF[Performance Benchmarks]
-    TEST --> VIS[Visual Regression]
-```
-
-## Internal Links
-- [[Coding Standards]]
-- [[Performance]]
-- [[Release Process]]
-- [[Platform Layer]]
-
-## Future Expansion
-- Remote visual testing farms for older OS versions.
-- Interactive benchmark monitoring dashboard.
+- Maintain unit test coverage targets above 80% in the [[Kernel]].
+- Run visual frame comparison metrics in renderer builds.
+- Execute automated benchmarks testing on Windows, Linux, and macOS platforms.
 
 ## References
-- [[System Architecture]]
-- [[Git Workflow]]\n
+- [[Coding Standards]]
+- [[Platform Layer]]

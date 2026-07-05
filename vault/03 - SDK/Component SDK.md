@@ -7,43 +7,28 @@ updated: 2026-07-05
 tags:
   - sdk
   - component
-  - react
 ---
 
 # Component SDK
 
 ## Purpose
-Enable developers to build custom visual [[Desktop Component|Desktop Components]] for the Aurora platform using React and TypeScript.
+Expose compiler bindings, UI helpers, and event hooks required to build custom visual [[Desktop Component System|Desktop Components]].
 
 ## Scope
-Covers the rendering model, state bindings, API contracts, and lifecycle hooks exposed to components.
+Applies to React hooks, canvas drawing loops, and component configurations constraints.
 
 ## Responsibilities
-- Expose React base components and hooks for UI design.
-- Provide secure bindings to the [[Event Bus]] for reactive data flows.
-- Enforce the styling constraints set by the [[Theme]] tokens.
+- Expose React base modules and design token interfaces.
+- Safe hooks binding components state to the central [[Event Bus]].
+- Enforce dimensions validation on compiled output bundles.
 
-## Key Concepts
-- **Reactive State Bindings**: Hook-based API for accessing live system metrics.
-- **Sandbox Compliance**: Automatically wraps components inside isolated rendering frames.
-
-```mermaid
-graph LR
-    COMP[Component Code] -->|Imports| SDK[Component SDK]
-    SDK -->|Renders within| BOX[Sandbox Renderer]
-    BOX -->|Composed by| REND[Rendering Architecture]
-```
-
-## Internal Links
-- [[Desktop Component]]
-- [[Theme SDK]]
-- [[Event Bus]]
-- [[Security Model]]
+## Core Concepts
+- **React Components Compiler**: Standardizing typescript packages compiling down to lightweight client bundles.
+- **Dynamic Hook States**: Hooking visual components straight to live system statistics.
 
 ## Future Expansion
-- Drag-and-drop visual layout editor.
-- Visual component playground in the [[CLI]].
+- Hot module reloading developer configurations.
 
 ## References
-- [[System Architecture]]
-- [[UX Principles]]\n
+- [[Desktop Component System]]
+- [[Theme SDK]]

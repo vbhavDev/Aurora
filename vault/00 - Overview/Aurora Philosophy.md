@@ -7,58 +7,39 @@ updated: 2026-07-05
 tags:
   - overview
   - philosophy
-  - foundation
 ---
 
 # Aurora Philosophy
 
+## Overview
+The philosophy of Aurora is rooted in absolute modularity, replaceability, and extensibility. The platform is designed from the ground up to avoid monolithic constraints, treating every subsystem as a pluggable module.
+
 ## Purpose
+Guide core developers and SDK contributors in building code that respects system resources, preserves clear separation of concerns, and avoids tight coupling between subsystems.
 
-Establish the core design philosophy that drives every architectural and product decision in Aurora.
+## Responsibilities
+- **Modularity**: Never assume a single monolithic implementation. Every service must be replaceable.
+- **Performance First**: Prioritize speed and resource conservation in all decisions.
+- **Predictable APIs**: Keep developer-facing SDK surfaces immutable and clean.
 
-## Scope
+## Architecture
+The engine structure enforces boundaries. The [[Kernel]] handles system internals, the [[Runtime]] manages experience entities, and the [[Rendering Architecture|Aurora Renderer]] draws assets. They communicate through standard interfaces, not shared state.
 
-Covers the fundamental beliefs and constraints that shape how Aurora is built.
+```mermaid
+graph LR
+    Modularity[Modularity] -->|Decoupled| Kernel
+    Modularity -->|Pluggable| Runtime
+    Modularity -->|Isolated| Renderer
+```
 
-## Core Beliefs
-
-### 1. The Desktop Is a Canvas
-
-The desktop is not just a launcher for applications — it is a **composable creative surface**. [[Scene|Scenes]] and [[Desktop Component|Desktop Components]] transform idle screen real estate into living, interactive experiences.
-
-### 2. Composition Over Configuration
-
-Aurora favours small, composable primitives over monolithic features. A [[Workspace]] is composed of [[Scene|Scenes]], which contain [[Layer|Layers]], which host [[Desktop Component|Desktop Components]]. Each level is independently reusable.
-
-### 3. Developer Experience Is User Experience
-
-If the [[Aurora SDK]] is hard to use, the ecosystem fails. API design, documentation, error messages, and tooling must be treated as first-class product surfaces.
-
-### 4. Performance Is a Feature
-
-Users will reject any system that makes their desktop feel slow. The [[Rendering Architecture]] targets 60 FPS. The [[Runtime Architecture]] targets sub-200ms cold start. See [[Performance]].
-
-### 5. Platform Respect
-
-Aurora adapts to each OS rather than forcing a uniform experience. The [[Platform Layer]] respects native conventions, system themes, and accessibility APIs.
-
-### 6. Open Ecosystem
-
-The [[Aurora Hub]] is open to all developers. The [[Package Format]] is documented. The [[CLI]] enables local development without gatekeeping.
-
-## Key Concepts
-
-- **Composability** — Everything is a building block.
-- **Transparency** — Open-source core, open governance.
-- **Pragmatism** — Ship quality over perfection.
+## Core Concepts
+- **Replaceability**: If a developer needs a custom event dispatcher, the standard Event Bus can be swapped out without breaking the kernel.
+- **Clean Boundaries**: Visual concerns never bleed into the kernel processes; low-level system concerns never bleed into renderer windows.
 
 ## Future Expansion
+- Standardized compliance suites to audit third-party replacement engines.
 
-- Formal design system principles
-- Community governance model
-
-## References
-
+## Related Notes
 - [[Vision]]
-- [[Project Goals]]
-- [[UX Principles]]
+- [[Kernel Architecture]]
+- [[Runtime Architecture]]

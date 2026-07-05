@@ -1,5 +1,5 @@
 ---
-title: CLI
+title: Aurora CLI
 status: Draft
 version: 1.0
 owner: Aurora Core Team
@@ -7,44 +7,33 @@ updated: 2026-07-05
 tags:
   - sdk
   - cli
-  - tools
 ---
 
-# CLI
+# Aurora CLI
 
 ## Purpose
-Provide a command-line interface to orchestrate development tasks, bundle extensions, and interact with the Aurora workspace from the terminal.
+Provide a command-line interface to construct, bundle, test, and analyze Aurora extensions.
 
 ## Scope
-Covers commands for project scaffolding, validation, packing, local development servers, and marketplace deployment.
+Covers project template generators, compiler runs, package validators, and installer setups.
 
 ## Responsibilities
-- Scaffold new plugins, components, and themes.
-- Pack extension code into the native [[Package Format]].
-- Interact with [[Aurora Hub]] for publishing.
+- Scaffold new themes, plugins, and components layouts structures.
+- Compile and compress source files into the native package format.
+- Run static security audits checking for insecure permissions configurations.
 
-## Key Concepts
-- **Scaffolding Tooling**: Generates standardized file trees matching project standards.
-- **Offline Validation**: Lints manifest permissions and bundle structures locally before upload.
+## Core Commands
 
-```mermaid
-graph TD
-    CLI[Aurora CLI] -->|scaffold| SRC[Source Files]
-    CLI -->|pack| PKG[Package Bundle]
-    CLI -->|publish| HUB[Aurora Hub]
-    CLI -->|control| RUN[Runtime Architecture]
+```
+aurora-cli init [component|plugin|theme] --name "MyWidget"
+aurora-cli build --production
+aurora-cli lint --manifest-check
+aurora-cli pack --output my-widget.aurora
 ```
 
-## Internal Links
-- [[Package Format]]
-- [[Publishing]]
-- [[Aurora Hub]]
-- [[Coding Standards]]
-
 ## Future Expansion
-- Integration of remote developer diagnostics console.
-- Command-line scene controller for automation scripts.
+- Automated bundle tests running on isolated docker containers.
 
 ## References
-- [[Aurora SDK]]
-- [[Git Workflow]]\n
+- [[Package Format]]
+- [[Coding Standards]]

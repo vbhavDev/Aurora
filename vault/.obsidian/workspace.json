@@ -4,21 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "ea0af6e79768be44",
+        "id": "1a7127837da25065",
         "type": "tabs",
         "children": [
           {
-            "id": "d60039789a2070de",
+            "id": "7b10770a99a169e7",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "09 - Research/Rainmeter.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "Rainmeter"
+              "title": "New tab"
             }
           }
         ]
@@ -183,22 +179,44 @@
       "bases:Create new base": false
     }
   },
-  "active": "d60039789a2070de",
+  "active": "7b10770a99a169e7",
   "lastOpenFiles": [
-    "00 - Overview/Aurora Philosophy.md",
-    "10 - Design/Desktop Experience.md",
-    "10 - Design/Accessibility.md",
-    "10 - Design/Motion Design.md",
-    "10 - Design/Typography.md",
-    "10 - Design/Color System.md",
-    "10 - Design/Component Guidelines.md",
-    "10 - Design/UX Principles.md",
-    "10 - Design/UI Mockups.md",
-    "scratch/generate_vault.py",
-    "scratch",
-    "templates/Bug Investigation.md",
-    "templates/Architecture Decision Record.md",
-    "templates/API Specification.md",
-    "Home.md"
+    "2026-07-05.md",
+    "Untitled.canvas",
+    "scratch_fix_unused.py",
+    "01 - Architecture/Rendering Architecture.md",
+    "01 - Architecture/Platform Layer.md",
+    "01 - Architecture/Kernel Architecture.md",
+    "01 - Architecture/Architecture Decisions.md",
+    "scratch_fix_build.py",
+    "scratch_fix_tsconfig.py",
+    "Home.md",
+    "scratch_fix_stubs.py",
+    "scratch_scaffold_desktop.py",
+    "scratch_scaffold_packages.py",
+    "scratch_validate_links2.py",
+    "04 - Development/Implementation Roadmap.md",
+    "scratch_normalize_sections.py",
+    "scratch_validate_links.py",
+    "07 - Design/UX Principles.md",
+    "07 - Design/Typography.md",
+    "07 - Design/Motion Design.md",
+    "07 - Design/Desktop Experience.md",
+    "07 - Design/Component Guidelines.md",
+    "07 - Design/Color System.md",
+    "07 - Design/Accessibility.md",
+    "07 - Design",
+    "06 - Research/Wallpaper Engine.md",
+    "06 - Research/VS Code.md",
+    "06 - Research/Unreal Engine.md",
+    "06 - Research/Tauri.md",
+    "06 - Research/Rainmeter.md",
+    "06 - Research/Flutter.md",
+    "06 - Research/Electron.md",
+    "05 - Future/Roadmap.md",
+    "05 - Future/Marketplace.md",
+    "05 - Future/Ideas.md",
+    "05 - Future/Cloud.md",
+    "05 - Future/AI.md"
   ]
 }

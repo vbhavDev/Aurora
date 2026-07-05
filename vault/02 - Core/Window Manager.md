@@ -6,75 +6,36 @@ owner: Aurora Core Team
 updated: 2026-07-05
 tags:
   - core
-  - window
-  - platform
+  - window-manager
 ---
 
 # Window Manager
 
 ## Purpose
-
-Define the Window Manager that orchestrates Aurora's desktop surfaces and integrates with the native OS window system.
+Coordinate OS-level window layering, anchoring, positioning, and input coordinates mapping.
 
 ## Scope
-
-Covers window creation, positioning, and multi-monitor support. Platform-specific details are in [[Platform Layer]].
+Directly manages canvas placement, overlay settings, screen resolutions, and target displays configurations.
 
 ## Responsibilities
+- Position workspace canvas screens properly relative to host desktop surfaces.
+- Hook into native platforms monitors setup coordinates.
+- Route keyboard and mouse inputs to focused layout canvases.
 
-- Create and manage desktop overlay windows
-- Handle multi-monitor detection and layout
-- Integrate with native taskbar, tray, and dock
-- Manage window focus and click-through behaviour
-- Coordinate with the [[Rendering Architecture|Renderer]] for surface assignment
-
-## Key Concepts
-
-### Desktop Surface Model
+## Core Concepts
+- **Desktop Attachment**: Forcing layout windows to stay underneath standard application windows.
+- **Monitor Grids Mapping**: Converting coordinates coordinates across multi-display setups.
 
 ```mermaid
 graph TD
-    WM[Window Manager] --> M1[Monitor 1]
-    WM --> M2[Monitor 2]
-    M1 --> W1[Desktop Window]
-    M2 --> W2[Desktop Window]
-    W1 --> S1[Scene Renderer]
-    W2 --> S2[Scene Renderer]
+    WM[Window Manager] -->|Queries| OS[Platform OS Config]
+    OS -->|Provides resolution| WM
+    WM -->|Updates| Canvas[Canvas Coordinates]
 ```
 
-Aurora creates transparent, borderless windows that sit on the desktop layer. Each monitor gets its own window, and each window hosts a [[Scene]] renderer.
-
-### Click-Through
-
-The Window Manager supports regions that pass input events through to the OS desktop beneath. This allows Aurora to overlay content without blocking normal desktop interaction.
-
-### Multi-Monitor
-
-Aurora detects monitor configuration changes and automatically adjusts window positions and [[Scene]] layouts. Each monitor can display a different scene or a spanned scene.
-
-### Integration Points
-
-| Feature | Platform | See |
-|---------|----------|-----|
-| Taskbar/Dock | All | [[Platform Layer]] |
-| System Tray | All | [[Platform Layer]] |
-| Always-on-bottom | Windows, Linux | [[Platform Layer]] |
-| Spaces/Desktops | macOS, Linux | [[Platform Layer]] |
-
-## Internal Links
-
-- [[Platform Layer]] — OS-specific window APIs
-- [[Scene]] — Content rendered in windows
-- [[Rendering Architecture]] — Surface rendering
-
 ## Future Expansion
-
-- Picture-in-picture mode
-- Detachable floating components
-- Touch and pen input support
+- Coordinated window movements across high-refresh displays.
 
 ## References
-
-- [[Runtime Architecture]]
 - [[Platform Layer]]
-- [[Scene]]
+- [[Layer System]]

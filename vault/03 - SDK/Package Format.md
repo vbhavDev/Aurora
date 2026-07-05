@@ -6,45 +6,38 @@ owner: Aurora Core Team
 updated: 2026-07-05
 tags:
   - sdk
-  - package
-  - spec
+  - packaging
 ---
 
 # Package Format
 
 ## Purpose
-Define the structure and format of Aurora extension packages, ensuring secure, fast, and uniform distribution.
+Define the file container structure and manifest schemas used to distribute Aurora extensions.
 
 ## Scope
-Covers zip-based bundle archives (`.aurora`), folder manifests (`manifest.json`), and cryptographic signatures.
+Applies to compressed archive layouts (`.aurora` files) and json manifest configurations.
 
 ## Responsibilities
-- Specify mandatory directory layouts for compiled code.
-- Enforce strict parsing rules for package metadata.
-- Secure packages using hash verification keys.
+- Enforce uniform directory configurations in output archives.
+- Validate permission configurations schemas during installations.
+- Protect package integrity via signature keys.
 
-## Key Concepts
-- **Aurora Bundle (.aurora)**: A compressed zip archive holding built assets.
-- **Manifest Schema**: Declarative configuration specifying permissions, entry points, and dependencies.
+## Archive Layout
 
-```mermaid
-graph TD
-    PKG[Package .aurora] --> MAN[manifest.json]
-    PKG --> ASSET[Assets / Icons]
-    PKG --> DIST[Compiled JS / CSS]
-    PKG --> SIG[Signature metadata]
+```
++------------------------------------------+
+|  my-component.aurora                     |
+|  +------------------------------------+  |
+|  |  manifest.json (Metadata & Perms)  |  |
+|  |  dist/index.js (Compiled Logic)    |  |
+|  |  assets/icon.png (Visual Icon)      |  |
+|  +------------------------------------+  |
++------------------------------------------+
 ```
 
-## Internal Links
-- [[Aurora Hub]]
-- [[Publishing]]
-- [[Security Model]]
-- [[CLI]]
-
 ## Future Expansion
-- Differential package updates for large background assets.
-- Multi-architecture native binary packaging.
+- Differential download updates support.
 
 ## References
-- [[Glossary]]
-- [[Verification]]\n
+- [[CLI|Aurora CLI]]
+- [[Security Model]]

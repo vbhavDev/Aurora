@@ -7,75 +7,41 @@ updated: 2026-07-05
 tags:
   - architecture
   - rendering
-  - gpu
 ---
 
 # Rendering Architecture
 
+## Overview
+The Rendering Architecture defines the visual presentation layers of Aurora. It is responsible for painting layout updates onto the screen with low latency and high framerate stability.
+
 ## Purpose
-
-Describe how Aurora renders [[Scene|Scenes]], [[Layer|Layers]], and [[Desktop Component|Desktop Components]] onto the desktop surface using GPU acceleration.
-
-## Scope
-
-Covers the rendering pipeline, compositing strategy, and performance targets. Does not cover UI framework details.
+Abstract the graphics execution pipelines, manage GPU textures, schedule display frames, and apply visual effects to active desktop configurations.
 
 ## Responsibilities
+- Run the visual render loop at target refresh rates.
+- Manage GPU textures allocation, composition, and shader applications.
+- Schedule frames efficiently to prevent screen tearing or CPU bottlenecks.
+- Control glassmorphic composition blurs and rendering overlays.
 
-- Composite [[Layer|Layers]] in correct z-order
-- Render [[Desktop Component|Desktop Components]] at 60 FPS
-- Manage GPU resources efficiently
-- Support animations and transitions (see [[Motion Design]])
-
-## Rendering Pipeline
+## Architecture
+The Renderer operates on a dedicated thread, receiving structured layout specifications from the [[Runtime Architecture|Runtime]] and executing drawing routines directly via the [[Platform Layer]].
 
 ```mermaid
 graph LR
-    SCENE[Scene Graph] --> LAYOUT[Layout Pass]
-    LAYOUT --> PAINT[Paint Pass]
-    PAINT --> COMPOSITE[Compositing]
-    COMPOSITE --> GPU[GPU Submission]
-    GPU --> DISPLAY[Desktop Surface]
+    SPEC[Layout Spec] -->|Composed by| REND[Aurora Renderer]
+    REND -->|Allocates| GPU[GPU Resources]
+    REND -->|Draws onto| SURF[Surface Management]
+    SURF -->|Native Canvas| PLAT[Platform Layer]
 ```
 
-## Key Concepts
-
-### Scene Graph
-
-Each [[Scene]] maintains a tree of [[Layer|Layers]] and [[Desktop Component|Desktop Components]]. The renderer traverses this graph every frame to determine what needs to be painted.
-
-### Layer Compositing
-
-[[Layer|Layers]] are composited in z-order. Each layer may have its own rendering context, enabling independent update rates and blending modes.
-
-### GPU Acceleration
-
-Aurora uses WebGL / GPU APIs to offload compositing and effects to the graphics card. This keeps the main thread free for logic and interaction handling.
-
-### Performance Targets
-
-| Metric | Target |
-|--------|--------|
-| Frame rate | 60 FPS |
-| Frame budget | < 16ms |
-| GPU memory | < 256 MB baseline |
-| Paint regions | Dirty-rect only |
-
-### Animation
-
-Animations are driven by a requestAnimationFrame loop with easing functions managed by the [[Theme]] motion tokens. See [[Motion Design]].
+## Core Concepts
+- **Surface Composition**: Separating background wallpapers from interactive interface overlays into isolated canvas drawing targets.
+- **Throttling Loop**: Pausing or lowering rendering frequencies when full-screen applications are running.
 
 ## Future Expansion
+- Integration of custom WebGL shader support for interactive layouts.
 
-- Vulkan / Metal backends for native rendering
-- Multi-monitor compositing
-- HDR and wide colour gamut support
-- Variable refresh rate (VRR) support
-
-## References
-
+## Related Notes
 - [[System Architecture]]
 - [[Performance]]
-- [[Layer]]
-- [[Scene]]
-- [[Motion Design]]
+- [[Desktop Experience]]

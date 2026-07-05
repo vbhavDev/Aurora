@@ -6,66 +6,31 @@ owner: Aurora Core Team
 updated: 2026-07-05
 tags:
   - overview
-  - faq
-  - reference
+  - help
 ---
 
 # FAQ
 
+## Overview
+Frequently Asked Questions regarding the scope, architecture, and deployment targets of the Aurora engine.
+
 ## Purpose
+Provide rapid clarification on common technical questions and dispel misconceptions about the project's identity.
 
-Answer frequently asked questions about Aurora for new contributors, users, and evaluators.
-
-## Scope
-
-Covers project identity, technical decisions, and ecosystem questions.
-
-## General
-
-### What is Aurora?
-
-Aurora is a cross-platform **Desktop Experience Platform**. It lets users create, customise, automate, and share complete desktop experiences using [[Desktop Component|Desktop Components]], [[Scene|Scenes]], [[Plugin|Plugins]], and [[Theme|Themes]]. See [[Vision]].
+## Questions & Answers
 
 ### Is Aurora a Rainmeter clone?
+No. Aurora is a modern, modular, cross-platform Desktop UI Engine. While it allows users to customize desktop workspaces, it is designed like a game engine with a decoupled architecture (Kernel, Runtime, Renderer) and runs natively on Windows, Linux, and macOS.
 
-**No.** Aurora is not a clone of [[Rainmeter]] or any existing tool. While Aurora draws inspiration from many projects (see [[Rainmeter]], [[Wallpaper Engine]]), it is architecturally distinct — built on modern technologies (React, TypeScript, Electron) with a focus on cross-platform support, GPU rendering, and a full developer ecosystem. See [[Aurora Philosophy]].
+### Does Aurora require cloud services?
+No. Aurora V1 is a completely local native engine. All synchronization, marketplace, and remote options are speculative roadmap items for the future.
 
-### What platforms does Aurora support?
-
-Windows, Linux, and macOS. See [[Platform Layer]].
-
-## Technical
-
-### What technologies does Aurora use?
-
-React, TypeScript, Electron, and native platform APIs. Rendering is GPU-accelerated. See [[System Architecture]].
-
-### How is Aurora different from Electron apps?
-
-Aurora uses [[Electron]] as a runtime foundation but adds a complete [[Scene]] system, GPU-accelerated [[Rendering Architecture|rendering pipeline]], [[Plugin]] sandboxing, and native [[Platform Layer|platform integration]] that standard Electron apps do not provide.
-
-### Is Aurora performant?
-
-Performance is a core principle. Aurora targets 60 FPS rendering and sub-200ms startup. See [[Performance]].
-
-## Ecosystem
-
-### Can I build and sell components?
-
-Yes. The [[Aurora Hub]] supports free and paid content. See [[Publishing]] and [[Monetization]].
-
-### How do I contribute?
-
-See [[Contributing]] and [[Git Workflow]].
+### Why is the Kernel separate from the Runtime?
+To keep the core systems code clean. The [[Kernel]] manages tasks like Dependency Injection, events routing, and logging without knowing about visual concepts like "Scenes" or "Desktop Components". The [[Runtime]] builds on top of the Kernel to introduce those desktop terms.
 
 ## Future Expansion
+- Add user-contributed troubleshooting FAQs.
 
-- Troubleshooting FAQ
-- Migration guide from Rainmeter
-- Platform-specific FAQ sections
-
-## References
-
+## Related Notes
 - [[Vision]]
 - [[Aurora Philosophy]]
-- [[Glossary]]

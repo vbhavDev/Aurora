@@ -7,45 +7,38 @@ updated: 2026-07-05
 tags:
   - development
   - monorepo
-  - structure
 ---
 
 # Monorepo
 
 ## Purpose
-Define the layout and organization of Aurora's monorepo containing core code, SDKs, CLI, and base extensions.
+Outline the structure, packages relationships, and compile configurations of the central Aurora repository.
 
 ## Scope
-Covers workspace setups, dependency management, package boundaries, and build steps.
+Applies to the pnpm workspaces config, build paths, and developer tools.
 
-## Responsibilities
-- Maintain clear boundaries between private core code and public packages.
-- Provide fast incremental builds using modern tooling (pnpm, turborepo).
-- Streamline local developer boot procedures.
-
-## Key Concepts
-- **Workspace Packages**: Isolation of the core, CLI, and SDK systems.
-- **Shared Tooling**: Centrally configured linting, testing, and bundlers.
-
-```mermaid
-graph TD
-    REPO[Aurora Monorepo] --> APP[apps/aurora-runtime]
-    REPO --> PKG[packages/]
-    PKG --> P_SDK[packages/sdk]
-    PKG --> P_CLI[packages/cli]
-    PKG --> P_COMP[packages/ui-components]
+## Repository Layout
+```
+aurora/
+├── hosts/              # Native bootstrap host wrappers
+│   └── desktop-electron/ # Desktop Electron development host bootstrap app
+├── packages/           # Pluggable packages
+│   ├── kernel/         # Aurora Kernel core logic module
+│   ├── runtime/        # Aurora Runtime desktop manager
+│   ├── renderer/       # Aurora Renderer graphics painter
+│   ├── platform/       # OS abstraction platform implementations
+│   └── sdk/            # Unified developer APIs and typings
+├── tooling/            # Developer tools
+│   └── cli/            # Aurora CLI code
+├── shared/             # General types, helpers, and utilities
+├── examples/           # Reference components and test workspaces
+├── tests/              # E2E test suites and benchmarks
+└── vault/              # Obsidian architecture documentation
 ```
 
-## Internal Links
-- [[Coding Standards]]
-- [[Git Workflow]]
-- [[Testing]]
-- [[Aurora SDK]]
-
 ## Future Expansion
-- Dockerized local testing profiles.
-- Pre-configured remote dev containers.
+- Remote devcontainer workspace builds setups.
 
 ## References
 - [[System Architecture]]
-- [[Contributing]]\n
+- [[Coding Standards]]

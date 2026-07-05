@@ -6,72 +6,36 @@ owner: Aurora Core Team
 updated: 2026-07-05
 tags:
   - core
-  - events
-  - communication
+  - event-bus
 ---
 
 # Event Bus
 
 ## Purpose
-
-Define the Event Bus as the central communication backbone connecting all Aurora subsystems.
+Provide a high-performance, decoupled event communication pipeline connecting all engine layers.
 
 ## Scope
-
-Covers event flow, namespacing, and subscription model. Does not cover implementation (IPC, pub/sub library choice).
+Covers event subscription interfaces, message packets routing rules, and process boundaries bridges.
 
 ## Responsibilities
+- Dispatch event packets containing system metrics or user interactions.
+- Prevent slow consumer plugins from stalling critical message loops.
+- Enforce publisher namespace boundaries.
 
-- Route events between the [[Runtime Architecture|Aurora Runtime]], [[Plugin|Plugins]], [[Desktop Component|Desktop Components]], and [[Automation]]
-- Enforce namespace isolation between plugins
-- Support synchronous and asynchronous delivery
-- Provide event logging for debugging
-
-## Key Concepts
-
-### Event Flow
+## Core Concepts
+- **Namespaced Channels**: Restricting events (e.g. `system.metrics`) to approved subscribers.
+- **Unbuffered Dispatching**: Rapid routing utilizing direct IPC interfaces.
 
 ```mermaid
 graph LR
-    PROD[Producer] -->|emit| BUS((Event Bus))
-    BUS -->|deliver| SUB1[Subscriber A]
-    BUS -->|deliver| SUB2[Subscriber B]
-    BUS -->|log| LOG[Event Log]
+    PUB[Publisher Module] -->|Post| EB[Event Bus]
+    EB -->|Validates Namespace| EB
+    EB -->|Delivers| SUB[Subscriber Components]
 ```
 
-### Event Anatomy
-
-| Field | Description |
-|-------|-------------|
-| `namespace` | Source subsystem (e.g., `aurora.scene`, `plugin.weather`) |
-| `type` | Event name (e.g., `scene.activated`, `data.updated`) |
-| `payload` | Typed data associated with the event |
-| `timestamp` | When the event was emitted |
-| `source` | Identifier of the emitting entity |
-
-### Namespacing
-
-Events are namespaced to prevent collisions. Core events use the `aurora.*` namespace. [[Plugin|Plugins]] use `plugin.<id>.*`. [[Desktop Component|Desktop Components]] use `component.<id>.*`.
-
-### Subscription
-
-Subscribers register interest in specific event patterns. Wildcard subscriptions (e.g., `aurora.scene.*`) are supported for monitoring.
-
-## Internal Links
-
-- [[Runtime Architecture]] — Event Bus host
-- [[Plugin]] — Plugin events
-- [[Desktop Component]] — Component events
-- [[Automation]] — Trigger source
-
 ## Future Expansion
-
-- Event replay for debugging
-- Cross-device events via [[Aurora Cloud]]
-- Event schema validation
+- Telemetry metrics capture hooks.
 
 ## References
-
-- [[Runtime Architecture]]
+- [[Kernel]]
 - [[Security Model]]
-- [[Automation]]

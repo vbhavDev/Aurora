@@ -7,45 +7,21 @@ updated: 2026-07-05
 tags:
   - development
   - community
-  - onboarding
 ---
 
 # Contributing
 
 ## Purpose
-Provide new and returning contributors with instructions on setting up their environment and submitting changes.
+Provide setup instructions, pull request guidelines, and community values to new developers.
 
 ## Scope
-Covers local machine configurations, monorepo initialization, issue tracking, and code contribution standards.
+Applies to contributor onboarding, workspace setups, and coding issues tracking.
 
 ## Responsibilities
-- Welcome and guide new developers.
-- Maintain community behavior guidelines.
-- Standardize the communication format on issues.
-
-## Key Concepts
-- **Contributor License Agreements**: Ensuring legally safe open-source source management.
-- **First-Time Contribution Paths**: Keeping "good first issue" tags maintained.
-
-```mermaid
-graph TD
-    USER[Contributor] -->|Fork & Setup| ENV[Local Env]
-    ENV -->|Write Code| PR[Pull Request]
-    PR -->|Code Review| REVIEW{Approved?}
-    REVIEW -->|Yes| MERGE[Merged to Main]
-    REVIEW -->|No| ENV
-```
-
-## Internal Links
-- [[Monorepo]]
-- [[Git Workflow]]
-- [[Coding Standards]]
-- [[Project Goals]]
-
-## Future Expansion
-- Automated onboarding setup scripts.
-- Contributor mentorship program.
+- Welcoming new developers to the code repository.
+- Organizing issue tickets categorized for first-time builders.
+- Enforcing structural code reviews before merges.
 
 ## References
-- [[Aurora Philosophy]]
-- [[Testing]]\n
+- [[Monorepo]]
+- [[Git Workflow]]

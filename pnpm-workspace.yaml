@@ -1,0 +1,9 @@
+packages:
+  - 'hosts/*'
+  - 'packages/*'
+  - 'tooling/*'
+  - 'examples/*'
+
+allowBuilds:
+  electron: true
+  esbuild: true

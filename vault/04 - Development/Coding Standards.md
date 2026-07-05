@@ -6,44 +6,26 @@ owner: Aurora Core Team
 updated: 2026-07-05
 tags:
   - development
-  - standards
-  - style
+  - coding
 ---
 
 # Coding Standards
 
 ## Purpose
-Establish stylistic and structural coding conventions to keep the Aurora codebase uniform, readable, and maintainable.
+Enforce uniform typescript coding styles and architectural patterns across the core repository.
 
 ## Scope
-Covers language specifications (TypeScript, React), naming rules, directory organization, and linting rules.
+TypeScript conventions, formatting configurations, and naming rules.
 
 ## Responsibilities
-- Align coding style across developers.
-- Enforce strict typing targets to avoid runtime errors.
-- Safeguard against standard security vulnerabilities.
+- Block compile targets if files exceed complexity limits.
+- Prevent direct OS calls outside the [[Platform Layer]] package.
+- Guard against unsafe memory operations in renderer loops.
 
-## Key Concepts
-- **Strict TypeScript**: No `any` type usage, strict null checking, and exact return signatures.
-- **Component Isolation**: Zero global state assumptions outside defined hooks.
-
-```mermaid
-graph LR
-    CODE[Developer Code] -->|Lint / Format| PR[Pre-commit Hooks]
-    PR -->|Typecheck| Build[CI Build Pipeline]
-    Build -->|Pass| MERGE[Merged]
-```
-
-## Internal Links
-- [[Git Workflow]]
-- [[Testing]]
-- [[Monorepo]]
-- [[Contributing]]
-
-## Future Expansion
-- Automated lint rule updates.
-- Commit message template enforcement.
+## Key Rules
+- **No Direct Imports**: Apps must import interfaces, not implementation files.
+- **Strict Typing**: Avoid `any` types; all API surfaces require typed schemas.
 
 ## References
-- [[System Architecture]]
-- [[Runtime Architecture]]\n
+- [[Monorepo]]
+- [[Testing]]

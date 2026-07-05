@@ -7,65 +7,40 @@ updated: 2026-07-05
 tags:
   - architecture
   - performance
-  - optimization
 ---
 
 # Performance
 
+## Overview
+The Performance architecture sets the baseline budgets, telemetry structures, and execution rules required to run Aurora with minimal resource footprint.
+
 ## Purpose
-
-Establish performance principles, targets, and strategies that guide every subsystem in Aurora.
-
-## Scope
-
-Covers performance philosophy and measurable targets. Does not prescribe specific optimisations.
+Ensure that the desktop UI engine runs smoothly without impacting system gaming or productivity tasks.
 
 ## Responsibilities
+- Limit idle CPU usage to less than 1% of total processor resources.
+- Limit idle memory consumption to below 50MB.
+- Minimize garbage collection cycles in hot execution paths.
+- Audit texture allocations to prevent GPU memory leaks.
 
-- Define performance budgets for all critical paths
-- Establish measurement and monitoring practices
-- Guide architectural decisions toward performance goals
+## Execution Budgets
+```
++-----------------------------------------------------+
+| Frame Render Window (16.6ms for 60 FPS)             |
+| +-------------------+------------------+----------+ |
+| | Core Logic (2ms)  | Draw Calls (4ms) | Idle (10)| |
+| +-------------------+------------------+----------+ |
++-----------------------------------------------------+
+```
 
-## Performance Budgets
-
-| Metric | Target | Critical Path |
-|--------|--------|--------------|
-| Cold start | < 200ms | [[Runtime Architecture]] boot |
-| Scene switch | < 100ms | [[Scene]] transition |
-| Frame rate | 60 FPS | [[Rendering Architecture]] |
-| Frame budget | < 16ms | Paint + composite |
-| Memory baseline | < 150 MB | Idle workspace |
-| Plugin load | < 50ms | [[Plugin]] initialisation |
-| Input latency | < 16ms | Event → visual update |
-
-## Key Concepts
-
-### Lazy Everything
-
-Aurora loads resources on demand. [[Scene|Scenes]] not currently visible are suspended. [[Plugin|Plugins]] not in use are idle. [[Desktop Component|Desktop Components]] outside the viewport are not rendered.
-
-### Dirty-Rect Rendering
-
-The [[Rendering Architecture|Renderer]] only repaints regions that have changed, minimising GPU workload.
-
-### Process Isolation
-
-Heavy plugin computation runs in isolated processes, preventing the main thread from blocking. See [[Runtime Architecture]].
-
-### Measurement
-
-Every release is benchmarked against the performance budgets above. Regressions block the [[Release Process]].
+## Core Concepts
+- **Lazy Ticking**: Subsystems enter sleep states when no visual layout changes are taking place.
+- **Zero Copy IPC**: Streamlining data structures running across the [[Event Bus]] to minimize parser loads.
 
 ## Future Expansion
+- System-wide benchmarking suite to test layouts layouts load times.
 
-- Automated performance regression CI
-- User-facing performance dashboard
-- Power consumption budgets for laptops
-- Thermal throttling awareness
-
-## References
-
-- [[Aurora Philosophy]]
+## Related Notes
+- [[Project Goals]]
 - [[Rendering Architecture]]
-- [[Runtime Architecture]]
-- [[Release Process]]
+- [[Testing]]

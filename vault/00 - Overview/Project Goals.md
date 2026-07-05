@@ -6,61 +6,40 @@ owner: Aurora Core Team
 updated: 2026-07-05
 tags:
   - overview
-  - goals
-  - foundation
+  - planning
 ---
 
 # Project Goals
 
+## Overview
+The developmental goals define the focus areas for the V1 release of the Aurora Desktop UI Engine. The primary objective is delivering a stable, low-overhead native rendering engine.
+
 ## Purpose
+Align the architectural decisions with clear, measurable execution targets. This ensures that the engine remains focused on developer experience, rendering performance, and system stability.
 
-Define measurable goals that guide Aurora's development priorities and success criteria.
+## Responsibilities
+- Keep the idle memory footprint of the core engine processes below 50MB.
+- Maintain consistent 60 FPS rendering speeds for dynamic layout scenes.
+- Expose zero-dependency API targets for visual and behavioral plugins.
 
-## Scope
+## Architecture
+The system layout focuses on keeping performance-critical paths (managed by [[Rendering Architecture|Aurora Renderer]] and [[Platform Layer]]) isolated from background service loops (managed by [[Kernel|Aurora Kernel]] and [[Runtime|Aurora Runtime]]).
 
-Covers short-term, mid-term, and long-term project objectives across technology, community, and ecosystem.
+```mermaid
+graph LR
+    GOAL[Project Targets] -->|Resource Efficiency| KERN[Aurora Kernel]
+    GOAL -->|60 FPS Presentation| REND[Aurora Renderer]
+    GOAL -->|OS Neutrality| PLAT[Platform Layer]
+```
 
-## Goals
-
-### Technical Goals
-
-| Goal | Target | Related |
-|------|--------|---------|
-| Cross-platform support | Windows, Linux, macOS | [[Platform Layer]] |
-| 60 FPS rendering | GPU-accelerated pipeline | [[Rendering Architecture]] |
-| Sub-200ms startup | Optimised runtime boot | [[Runtime Architecture]] |
-| Plugin isolation | Sandboxed execution | [[Security Model]] |
-| Offline-first | Full functionality without cloud | [[Aurora Cloud]] |
-
-### Ecosystem Goals
-
-| Goal | Target | Related |
-|------|--------|---------|
-| Public SDK | [[Component SDK]], [[Plugin SDK]], [[Theme SDK]] | [[Aurora SDK]] |
-| Marketplace launch | [[Aurora Hub]] with publishing pipeline | [[Publishing]] |
-| 100+ community components | Within first year of launch | [[Desktop Component]] |
-
-### Community Goals
-
-| Goal | Target | Related |
-|------|--------|---------|
-| Open-source core | MIT / Apache 2.0 licence | [[Contributing]] |
-| Developer documentation | Complete SDK guides | [[Aurora SDK]] |
-| Contributor pipeline | Clear onboarding path | [[Git Workflow]] |
-
-## Key Concepts
-
-- **Experience Pack** — A shareable bundle containing a [[Workspace]], [[Scene|Scenes]], [[Theme]], and configuration. See [[Glossary]].
-- **Developer-first** — Every feature must be accessible via the [[Aurora SDK]] and [[CLI]].
+## Core Concepts
+- **Low Overhead**: Strict limits on memory and CPU utilization to prevent desktop resource depletion.
+- **Cross-Platform Parity**: API interfaces must function identically across all supported OS targets.
 
 ## Future Expansion
+- Expanding benchmarks testing to include automatic performance regression auditing on target machines.
 
-- Localisation and i18n goals
-- Accessibility compliance targets (WCAG 2.1 AA)
-- Performance benchmarking suite
-
-## References
-
+## Related Notes
 - [[Vision]]
-- [[Milestones]]
-- [[Features]]
+- [[Performance]]
+- [[Testing]]

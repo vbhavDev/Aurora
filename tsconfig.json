@@ -1,0 +1,15 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/shared" },
+    { "path": "packages/kernel" },
+    { "path": "packages/renderer" },
+    { "path": "packages/platform" },
+    { "path": "packages/runtime" },
+    { "path": "packages/sdk" },
+    { "path": "packages/devtools" },
+    { "path": "packages/testing" },
+    { "path": "tooling/cli" },
+    { "path": "hosts/desktop-electron" }
+  ]
+}

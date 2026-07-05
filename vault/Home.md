@@ -1,103 +1,77 @@
 ---
-title: Aurora
+title: Home
 status: Active
 version: 1.0
 owner: Aurora Core Team
 updated: 2026-07-05
 tags:
-  - home
-  - navigation
   - index
+  - navigation
 ---
 
-# Aurora
+# Aurora Documentation
 
-> A modern cross-platform **Desktop Experience Platform**.
+> A modular, high-performance cross-platform **Desktop UI Engine**.
 
-Aurora enables users to create, customize, automate, and share complete desktop experiences across **Windows**, **Linux**, and **macOS**. Built with React, TypeScript, and Electron, Aurora combines GPU-accelerated rendering with a powerful plugin architecture to redefine how people interact with their desktops.
+Aurora is designed like a game engine for desktop interfaces, enabling developers to build customizable desktop experiences using modern web technologies while running on a native runtime environment.
 
 ---
 
-## Foundation
+## 00 - Overview
+- [[Vision]] — The core engine vision and targets.
+- [[Project Goals]] — Measurable development targets and standards.
+- [[Aurora Philosophy]] — MODULARITY, REPLACEABILITY, and EXTENSIBILITY.
+- [[Glossary]] — Canonical terminology definitions.
+- [[FAQ]] — Frequently asked questions.
 
-| | |
-|---|---|
-| [[Vision]] | Why Aurora exists |
-| [[Project Goals]] | What we aim to achieve |
-| [[Aurora Philosophy]] | Core design principles |
-| [[Glossary]] | Key terminology |
-| [[FAQ]] | Common questions |
+## 01 - Architecture
+- [[System Architecture]] — The global layered blueprint.
+- [[Kernel Architecture]] — Service registries, loggers, lifecycle coordination.
+- [[Runtime Architecture]] — Visual managers coordinating workspaces and scenes.
+- [[Rendering Architecture]] — Low-latency frame rendering and GPU texturing.
+- [[Platform Layer]] — Operating system abstraction specifications.
+- [[Performance]] — Execution budgets and idle CPU goals.
+- [[Security Model]] — Permission boundaries and component sandboxing.
+- [[Architecture Decisions]] — Architecture Decision Records (ADR) history logs.
 
-## Architecture
+## 02 - Core Systems
+- [[Kernel]] — Decoupled system framework services registry.
+- [[Runtime]] — Translation bridges between kernel services and UI components.
+- [[Workspace System]] — Experience layout files, configuration databases.
+- [[Scene System]] — Visual presets containing component coordinate mappings.
+- [[Layer System]] — Z-sorting independent rendering canvas planes.
+- [[Desktop Component System]] — Layout UI boxes lifecycle coordination.
+- [[Plugin System]] — Worker-isolated engine extension background loops.
+- [[Theme System]] — Design variables, spacing, and styling tokens.
+- [[Event Bus]] — Centralized IPC message router.
+- [[Window Manager]] — Desktop window coordinates and input mapping.
 
-| | |
-|---|---|
-| [[System Architecture]] | High-level system design |
-| [[Domain Model]] | Core domain concepts |
-| [[Runtime Architecture]] | How Aurora runs |
-| [[Rendering Architecture]] | GPU-accelerated rendering pipeline |
-| [[Platform Layer]] | OS abstraction layer |
-| [[Security Model]] | Permissions and sandboxing |
-| [[Performance]] | Performance philosophy |
-| [[Architecture Decisions]] | ADR log |
+## 03 - SDK & Tools
+- [[Aurora SDK]] — Developer typescript schemas and APIs package.
+- [[Component SDK]] — Build visual widgets utilizing React hooks.
+- [[Plugin SDK]] — Build background scripts with permission access.
+- [[Theme SDK]] — Build layout tokens styling sheets.
+- [[CLI]] — Command-line scaffold and package compile helper.
+- [[Package Format]] — Secure `.aurora` archive specifications.
 
-## Core Concepts
+## 04 - Development
+- [[Implementation Roadmap]] — Engineering timeline from day one to public alpha.
+- [[Monorepo]] — Code directory layouts and structure mapping.
+- [[Coding Standards]] — Lint constraints and styling guidelines.
+- [[Git Workflow]] — Contribution branching pipelines.
+- [[Testing]] — Units, visual regressions, and platform testing.
+- [[Release Process]] — Installer binary compile signing pipelines.
+- [[Contributing]] — Local onboarding guide.
 
-| | |
-|---|---|
-| [[Workspace]] | Top-level experience container |
-| [[Scene]] | Visual composition unit |
-| [[Layer]] | Rendering and interaction layers |
-| [[Desktop Component]] | The building blocks of Aurora |
-| [[Theme]] | Visual styling system |
-| [[Plugin]] | Extensibility mechanism |
-| [[Automation]] | Task and workflow automation |
-| [[Event Bus]] | Communication backbone |
-| [[Window Manager]] | Window orchestration |
+## 05 - Future Speculative Ecosystem
+- [[Marketplace]] — speculative publishing platform and client integrations.
+- [[Cloud]] — speculative configurations syncing and authentication systems.
+- [[AI]] — speculative layouts prompt generators.
+- [[Ideas]] — visual extensions brainstorming log.
+- [[Roadmap]] — project progression stages.
 
-## SDK & Tools
-
-| | |
-|---|---|
-| [[Aurora SDK]] | Developer toolkit overview |
-| [[Component SDK]] | Build desktop components |
-| [[Plugin SDK]] | Build plugins |
-| [[Theme SDK]] | Build themes |
-| [[CLI]] | Command-line interface |
-| [[Package Format]] | Distribution format |
-
-## Development
-
-| | |
-|---|---|
-| [[Monorepo]] | Repository structure |
-| [[Coding Standards]] | Code conventions |
-| [[Git Workflow]] | Branching strategy |
-| [[Testing]] | Test strategy |
-| [[Release Process]] | How we ship |
-| [[Contributing]] | How to contribute |
-
-## Ecosystem
-
-| | |
-|---|---|
-| [[Aurora Hub]] | Marketplace for components, plugins, and themes |
-| [[Aurora Cloud]] | Cloud services and sync |
-| [[Aurora AI]] | AI-powered features |
-
-## Planning
-
-| | |
-|---|---|
-| [[Milestones]] | Development milestones |
-| [[Releases]] | Release history |
-| [[Features]] | Feature backlog |
-| [[Ideas]] | Idea pool |
-
-## Research
-
+## 06 - Research comparisons
 [[Rainmeter]] · [[Wallpaper Engine]] · [[Electron]] · [[Tauri]] · [[Flutter]] · [[VS Code]] · [[Unreal Engine]]
 
-## Design
-
+## 07 - UI & Visual Design
 [[UX Principles]] · [[Component Guidelines]] · [[Color System]] · [[Typography]] · [[Motion Design]] · [[Accessibility]] · [[Desktop Experience]]
