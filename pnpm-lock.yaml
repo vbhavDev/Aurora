@@ -62,6 +62,9 @@ importers:
 
   hosts/desktop-electron:
     dependencies:
+      '@aurora/components':
+        specifier: workspace:*
+        version: link:../../packages/components
       '@aurora/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk

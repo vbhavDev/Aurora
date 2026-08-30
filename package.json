@@ -4,6 +4,7 @@
   "private": true,
   "description": "Modular cross-platform Desktop UI Engine",
   "scripts": {
+    "dev": "turbo run dev",
     "build": "turbo run build",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
