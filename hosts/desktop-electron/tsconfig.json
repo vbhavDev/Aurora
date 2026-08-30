@@ -1,0 +1,14 @@
+{
+  "extends": "@aurora/tsconfig/base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "rootDir": "src",
+    "tsBuildInfoFile": "./out/tsconfig.tsbuildinfo"
+  },
+  "include": ["src/**/*"],
+  "references": [
+    {
+      "path": "../../packages/sdk"
+    }
+  ]
+}

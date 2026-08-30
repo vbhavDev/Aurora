@@ -1,0 +1,224 @@
+{
+  "main": {
+    "id": "17dd888a9a9e3c41",
+    "type": "split",
+    "children": [
+      {
+        "id": "f810e2b53d0c7045",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "73bd0f84547c0e86",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "c739797c4a328893",
+    "type": "split",
+    "children": [
+      {
+        "id": "beec73cc2bf4390e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "4d31d7e59a70374a",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "04fa04bb5f18ffb9",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "37d217c7e6fa4baa",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "3d331f47d45a51d9",
+    "type": "split",
+    "children": [
+      {
+        "id": "cc1b828442a1c092",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "9dc4288bdd3cffaf",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "templates/Bug Investigation.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for Bug Investigation"
+            }
+          },
+          {
+            "id": "d3e61e64d1259350",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "templates/Bug Investigation.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from Bug Investigation"
+            }
+          },
+          {
+            "id": "f8ab30c441bf2d56",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "9c40823d98f48be4",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "b0264daa7394bc65",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "templates/Bug Investigation.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of Bug Investigation"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "73bd0f84547c0e86",
+  "lastOpenFiles": [
+    "templates/Theme Specification.md",
+    "templates/Scene Specification.md",
+    "templates/Release Notes.md",
+    "templates/Plugin Specification.md",
+    "templates/Meeting Notes.md",
+    "templates/Feature Proposal.md",
+    "templates/Component Specification.md",
+    "templates/Bug Investigation.md",
+    "templates/Architecture Decision Record.md",
+    "templates/API Specification.md",
+    "templates",
+    "architecture/adr/ADR-0004-kernel-service-model.md",
+    "architecture/adr",
+    "architecture",
+    "Home.md",
+    "2026-08-30.md",
+    "07 - Design/UX Principles.md",
+    "07 - Design/Typography.md",
+    "07 - Design/Motion Design.md",
+    "07 - Design/Desktop Experience.md",
+    "07 - Design/Component Guidelines.md",
+    "07 - Design/Color System.md",
+    "07 - Design/Accessibility.md",
+    "07 - Design",
+    "06 - Research/Wallpaper Engine.md",
+    "06 - Research/VS Code.md",
+    "06 - Research/Unreal Engine.md",
+    "06 - Research/Tauri.md",
+    "06 - Research/Rainmeter.md",
+    "06 - Research/Flutter.md",
+    "06 - Research",
+    "05 - Future",
+    "04 - Development",
+    "03 - SDK",
+    "02 - Core",
+    "01 - Architecture",
+    "Untitled.canvas"
+  ]
+}

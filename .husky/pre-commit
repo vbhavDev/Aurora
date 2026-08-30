@@ -1,0 +1,2 @@
+#!/bin/sh
+npx -y pnpm run format:check && npx -y pnpm exec turbo run lint typecheck

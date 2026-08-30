@@ -1,0 +1,8 @@
+#!/bin/sh
+# Run commitlint before allowing a commit
+# Only run in main branch (adjust if you have other release branches)
+branch=$(git rev-parse --abbrev-ref HEAD)
+if [ "$branch" = "main" ]; then
+  echo "Running commit message validation..."
+  npx -y pnpm exec commitlint --edit "$1"
+fi

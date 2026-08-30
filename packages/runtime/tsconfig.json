@@ -1,0 +1,26 @@
+{
+  "extends": "@aurora/tsconfig/base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "tsBuildInfoFile": "./dist/tsconfig.tsbuildinfo",
+    "outDir": "./dist"
+  },
+  "include": ["src/**/*"],
+  "references": [
+    {
+      "path": "../shared"
+    },
+    {
+      "path": "../kernel"
+    },
+    {
+      "path": "../renderer"
+    },
+    {
+      "path": "../platform"
+    },
+    {
+      "path": "../contracts"
+    }
+  ]
+}
