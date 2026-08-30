@@ -3,6 +3,7 @@ import { initProject, InitOptions } from './commands/init';
 import { lintProject } from './commands/lint';
 import { packProject } from './commands/pack';
 import { devProject } from './commands/dev';
+import { exportDocs } from './commands/docs';
 
 export const packageVersion = '0.1.0';
 
@@ -21,6 +22,7 @@ export * from './commands/init';
 export * from './commands/lint';
 export * from './commands/pack';
 export * from './commands/dev';
+export * from './commands/docs';
 
 export async function runCLI(args: string[]): Promise<number> {
   const command = args[0];
@@ -34,6 +36,7 @@ Usage:
   aurora-cli lint [--dir <path>]
   aurora-cli pack --source <dir> --output <file.aurora>
   aurora-cli dev [--dir <path>]
+  aurora-cli docs [--vault <path>] [--out <path>]
 `);
     return 0;
   }
@@ -101,6 +104,22 @@ Usage:
       console.error(`Development server failed: ${(err as Error).message || err}`);
       return 1;
     }
+  }
+
+  if (command === 'docs') {
+    let vaultDir: string | undefined;
+    let outputDir: string | undefined;
+    const vIdx = args.indexOf('--vault');
+    if (vIdx !== -1 && args[vIdx + 1]) {
+      vaultDir = args[vIdx + 1];
+    }
+    const oIdx = args.indexOf('--out');
+    if (oIdx !== -1 && args[oIdx + 1]) {
+      outputDir = args[oIdx + 1];
+    }
+    const res = exportDocs({ vaultDir, outputDir });
+    console.log(`Exported ${res.exportedCount} documentation files to '${res.outputDir}'.`);
+    return 0;
   }
 
   console.error(`Unknown command: ${command}`);

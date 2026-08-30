@@ -1,0 +1,14 @@
+{
+  "id": "com.aurora.examples.stock-ticker",
+  "name": "Stock Ticker Widget",
+  "version": "1.0.0",
+  "entry": "src/index.ts",
+  "permissions": ["network:fetch"],
+  "category": "finance",
+  "dimensions": {
+    "minWidth": 200,
+    "minHeight": 100,
+    "defaultWidth": 320,
+    "defaultHeight": 140
+  }
+}

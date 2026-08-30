@@ -48,6 +48,18 @@ importers:
         specifier: ^1.3.1
         version: 1.6.1(@types/node@26.4.0)(supports-color@7.2.0)
 
+  examples/pomodoro-timer:
+    dependencies:
+      '@aurora/sdk':
+        specifier: workspace:*
+        version: link:../../packages/sdk
+
+  examples/stock-ticker:
+    dependencies:
+      '@aurora/sdk':
+        specifier: workspace:*
+        version: link:../../packages/sdk
+
   hosts/desktop-electron:
     dependencies:
       '@aurora/sdk':

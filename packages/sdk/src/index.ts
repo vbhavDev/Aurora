@@ -27,3 +27,6 @@ export * from './theme/ThemeSDK';
 // Packaging & Format SDK
 export * from './packaging/PackageValidator';
 export * from './packaging/PackageBundler';
+
+// Security SDK
+export * from './security/ComponentSecurityVerifier';

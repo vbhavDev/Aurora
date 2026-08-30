@@ -5,9 +5,42 @@
   "main": "out/main/main.js",
   "scripts": {
     "build": "vite build && tsup src/main/main.ts --format cjs --outDir out/main --external electron && tsup src/preload/preload.ts --format cjs --outDir out/preload --external electron",
+    "dist": "pnpm run build && electron-builder",
+    "dist:linux": "pnpm run build && electron-builder --linux AppImage deb",
+    "dist:win": "pnpm run build && electron-builder --win nsis",
+    "dist:mac": "pnpm run build && electron-builder --mac dmg",
     "start": "electron out/main/main.js",
     "lint": "eslint \"src/**/*.ts*\"",
     "typecheck": "tsc --noEmit"
+  },
+  "build": {
+    "appId": "com.aurora.desktop",
+    "productName": "Aurora Desktop",
+    "directories": {
+      "output": "dist-installer"
+    },
+    "files": [
+      "out/**/*",
+      "dist/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ]
+    }
   },
   "dependencies": {
     "@aurora/sdk": "workspace:*",

@@ -9,6 +9,9 @@ export default defineConfig({
   build: {
     outDir: path.resolve(__dirname, 'out/renderer'),
     emptyOutDir: true,
+    rollupOptions: {
+      external: ['electron', 'fs', 'path', 'zlib', 'crypto'],
+    },
   },
   resolve: {
     alias: {

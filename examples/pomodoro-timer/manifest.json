@@ -1,0 +1,14 @@
+{
+  "id": "com.aurora.examples.pomodoro-timer",
+  "name": "Pomodoro Timer Widget",
+  "version": "1.0.0",
+  "entry": "src/index.ts",
+  "permissions": ["notifications:send"],
+  "category": "productivity",
+  "dimensions": {
+    "minWidth": 220,
+    "minHeight": 140,
+    "defaultWidth": 280,
+    "defaultHeight": 180
+  }
+}

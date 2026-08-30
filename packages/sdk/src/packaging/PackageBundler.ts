@@ -1,6 +1,3 @@
-import * as fs from 'fs';
-import * as path from 'path';
-import * as zlib from 'zlib';
 import { PackageValidator, IAuroraPackageManifest } from './PackageValidator';
 
 export interface BundleOptions {
@@ -10,6 +7,13 @@ export interface BundleOptions {
 
 export class PackageBundler {
   public static async bundle(options: BundleOptions): Promise<boolean> {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const fs = require('fs');
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const path = require('path');
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const zlib = require('zlib');
+
     const manifestPath = path.join(options.sourceDir, 'manifest.json');
     if (!fs.existsSync(manifestPath)) {
       throw new Error(`manifest.json not found in ${options.sourceDir}`);
@@ -66,6 +70,11 @@ export class PackageBundler {
     manifest: IAuroraPackageManifest;
     files: Record<string, string>;
   } {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const fs = require('fs');
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const zlib = require('zlib');
+
     if (!fs.existsSync(auroraFilePath)) {
       throw new Error(`Archive file '${auroraFilePath}' not found.`);
     }
