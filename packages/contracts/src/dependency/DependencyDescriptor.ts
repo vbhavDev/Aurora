@@ -6,9 +6,7 @@ import { InjectionToken } from './InjectionToken';
  * It can be a ServiceToken, an InjectionToken, or a class constructor.
  */
 export type InjectionIdentifier<T = any> =
-  | ServiceToken<T>
-  | InjectionToken<T>
-  | (new (...args: any[]) => T);
+  ServiceToken<T> | InjectionToken<T> | (new (...args: any[]) => T);
 
 /**
  * Describes a dependency requirement for a service instance or factory.

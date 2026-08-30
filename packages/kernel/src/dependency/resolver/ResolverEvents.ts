@@ -8,16 +8,26 @@ export interface ResolverEventMap {
   'singleton:cache': { token: any; instance: any; context: ResolutionContext };
   'cache:hit': { token: any; instance: any; context: ResolutionContext };
   'cache:miss': { token: any; context: ResolutionContext };
-  'resolution:success': { token: any; instance: any; durationMs: number; context: ResolutionContext };
+  'resolution:success': {
+    token: any;
+    instance: any;
+    durationMs: number;
+    context: ResolutionContext;
+  };
   'resolution:error': { token: any; error: Error; context: ResolutionContext };
 }
 
-export type ResolverEventListener<K extends keyof ResolverEventMap> = (data: ResolverEventMap[K]) => void;
+export type ResolverEventListener<K extends keyof ResolverEventMap> = (
+  data: ResolverEventMap[K]
+) => void;
 
 export class ResolverEventEmitter {
   private readonly _listeners = new Map<string, Set<any>>();
 
-  public on<K extends keyof ResolverEventMap>(event: K, listener: ResolverEventListener<K>): () => void {
+  public on<K extends keyof ResolverEventMap>(
+    event: K,
+    listener: ResolverEventListener<K>
+  ): () => void {
     if (!this._listeners.has(event)) {
       this._listeners.set(event, new Set());
     }

@@ -35,7 +35,7 @@ export class ResolutionStack {
    */
   public toString(): string {
     return this._tokens
-      .map(token => {
+      .map((token) => {
         if (typeof token === 'function') {
           return token.name || 'AnonymousConstructor';
         }

@@ -12,10 +12,10 @@ import { ResolverEventEmitter } from './ResolverEvents';
 import { IProviderExecutor } from './IProviderExecutor';
 import {
   DependencyResolutionError,
-  CircularDependencyError,
   UnsupportedCollectionResolutionError,
   UnsupportedProviderError,
-} from '../errors';
+} from '../errors/resolver';
+import { CircularDependencyError } from '../errors/CircularDependencyError';
 
 /**
  * Orchestrates the staged execution flow of resolving a dependency node.
@@ -45,6 +45,21 @@ export class ResolverPipeline {
     }
   ) {}
 
+  /** Returns an immutable resolver diagnostics snapshot. */
+  public getStats(): Readonly<Record<string, unknown>> {
+    const { resolvedProviders, creationOrder, ...stats } = this._stats;
+    return Object.freeze({
+      ...stats,
+      creationOrder: Object.freeze([...creationOrder]),
+      resolvedProviders: Object.freeze([...resolvedProviders]),
+    });
+  }
+
+  /** Exposes the resolver event source to the kernel façade without casts. */
+  public getEvents(): ResolverEventEmitter {
+    return this._events;
+  }
+
   /**
    * Resolves a token to its constructed instance.
    */
@@ -64,20 +79,31 @@ export class ResolverPipeline {
       this._events.emit('resolution:error', {
         token,
         error,
-        context: context || new ResolutionContext({
-          provider: { token, lifetime: ServiceLifetime.Transient, dependencies: [] },
-          rootProvider: { token, lifetime: ServiceLifetime.Transient, dependencies: [] },
-          depth: 0,
-          path: new ResolutionStack([token]),
-          timestamp: startTime,
-          scope: { resolve: (t) => this.resolve(t) },
-        }),
+        context:
+          context ||
+          new ResolutionContext({
+            provider: {
+              token,
+              lifetime: ServiceLifetime.Value,
+              dependencies: [],
+              useValue: undefined,
+            },
+            rootProvider: {
+              token,
+              lifetime: ServiceLifetime.Value,
+              dependencies: [],
+              useValue: undefined,
+            },
+            depth: 0,
+            path: new ResolutionStack([token]),
+            timestamp: startTime,
+            scope: { resolve: (t: InjectionIdentifier<any>) => this.resolve(t) },
+          }),
       });
       throw error;
     }
 
-    const isRoot = !context;
-    const currentContext = context
+    const currentContext: ResolutionContext = context
       ? context.withChild(node.provider, token)
       : new ResolutionContext({
           provider: node.provider,
@@ -85,7 +111,9 @@ export class ResolverPipeline {
           depth: 0,
           path: new ResolutionStack([token]),
           timestamp: startTime,
-          scope: { resolve: (t) => this.resolve(t, currentContext) },
+          scope: {
+            resolve: (t: InjectionIdentifier<any>): Promise<any> => this.resolve(t, currentContext),
+          },
           diagnostics: { ...this._stats },
         });
 
@@ -104,7 +132,8 @@ export class ResolverPipeline {
       if (duration > this._stats.maxResolveTime) {
         this._stats.maxResolveTime = duration;
       }
-      this._stats.averageResolveTime = this._stats.totalResolveTime / this._stats.successfulResolutions;
+      this._stats.averageResolveTime =
+        this._stats.totalResolveTime / this._stats.successfulResolutions;
 
       this._events.emit('resolution:success', {
         token,
@@ -141,7 +170,8 @@ export class ResolverPipeline {
     if (context.path.contains(desc.token)) {
       const pathWithCycle = context.path.push(desc.token);
       throw new CircularDependencyError(
-        `Circular dependency detected during dynamic resolution: ${pathWithCycle.toString()}`
+        `Circular dependency detected during dynamic resolution: ${pathWithCycle.toString()}`,
+        pathWithCycle as any
       );
     }
 

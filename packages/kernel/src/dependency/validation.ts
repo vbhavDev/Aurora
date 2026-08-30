@@ -35,7 +35,9 @@ export function validateDescriptor(desc: any): void {
   }
 
   if (!('token' in desc)) {
-    throw new ProviderValidationError('Dependency descriptor is missing the required "token" field');
+    throw new ProviderValidationError(
+      'Dependency descriptor is missing the required "token" field'
+    );
   }
 
   try {
@@ -123,7 +125,10 @@ export function validateProvider(provider: any): void {
     if (typeof provider.useClass !== 'function' || !provider.useClass.prototype) {
       throw new ProviderValidationError('useClass strategy must be a class constructor');
     }
-    if (provider.lifetime === ServiceLifetime.Value || provider.lifetime === ServiceLifetime.Factory) {
+    if (
+      provider.lifetime === ServiceLifetime.Value ||
+      provider.lifetime === ServiceLifetime.Factory
+    ) {
       throw new ProviderValidationError(
         `Class providers cannot have lifetime "${provider.lifetime}"`
       );
@@ -133,11 +138,16 @@ export function validateProvider(provider: any): void {
       validateToken(provider.useExisting);
     } catch (err: any) {
       if (err instanceof InvalidTokenError) {
-        throw new ProviderValidationError(`Invalid alias target token (useExisting): ${err.message}`);
+        throw new ProviderValidationError(
+          `Invalid alias target token (useExisting): ${err.message}`
+        );
       }
       throw err;
     }
-    if (provider.lifetime === ServiceLifetime.Value || provider.lifetime === ServiceLifetime.Factory) {
+    if (
+      provider.lifetime === ServiceLifetime.Value ||
+      provider.lifetime === ServiceLifetime.Factory
+    ) {
       throw new ProviderValidationError(
         `Alias providers cannot have lifetime "${provider.lifetime}"`
       );
@@ -177,7 +187,11 @@ export function validateProvider(provider: any): void {
     if ('priority' in meta && meta.priority !== undefined && typeof meta.priority !== 'number') {
       throw new ProviderValidationError('Metadata priority must be a number');
     }
-    if ('experimental' in meta && meta.experimental !== undefined && typeof meta.experimental !== 'boolean') {
+    if (
+      'experimental' in meta &&
+      meta.experimental !== undefined &&
+      typeof meta.experimental !== 'boolean'
+    ) {
       throw new ProviderValidationError('Metadata experimental flag must be a boolean');
     }
   }

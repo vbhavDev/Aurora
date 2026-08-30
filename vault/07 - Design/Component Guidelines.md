@@ -12,12 +12,15 @@ tags:
 # Component Guidelines
 
 ## Overview
+
 Component Guidelines outline spacing rules, padding dimensions, and border shapes for visual elements.
 
 ## Purpose
+
 Help UI designers construct interfaces that look unified, clean, and fit correctly within layout coordinates.
 
 ## Standard Token Dimensions
+
 - `--grid-gap`: 16px default spacing between components.
 - `--card-padding`: 16px inner text boundaries margin.
 - `--card-radius`: 12px corner rounding.
@@ -35,5 +38,6 @@ Help UI designers construct interfaces that look unified, clean, and fit correct
 ```
 
 ## Related Notes
+
 - [[UX Principles]]
 - [[Color System]]

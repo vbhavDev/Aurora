@@ -1,5 +1,4 @@
 import { parseVersion } from '@aurora/shared';
-import { ILogger, IConfiguration, IScheduler } from '@aurora/contracts';
 
 export const packageVersion = '0.1.0';
 
@@ -7,17 +6,21 @@ export function getMetadata() {
   const parsed = parseVersion(packageVersion);
   return {
     name: '@aurora/kernel',
-    purpose: 'Infrastructure only. Foundational modules including lifecycle, service registry, DI, config, logging, and scheduler.',
+    purpose:
+      'Infrastructure only. Foundational modules including lifecycle, service registry, DI, config, event bus, logging, scheduler, and state manager.',
     version: packageVersion,
-    versionInfo: parsed
+    versionInfo: parsed,
   };
 }
 
+// -------------------------------------------------------------------------
+// Lifecycle
+// -------------------------------------------------------------------------
 export {
   LifecycleManager,
   LifecycleError,
   LifecycleTransitionError,
-  LifecycleConcurrencyError
+  LifecycleConcurrencyError,
 } from './lifecycle/LifecycleManager';
 
 export {
@@ -25,50 +28,59 @@ export {
   LifecycleEvent,
   LifecycleContext,
   LifecycleHook,
-  ILifecycle
+  ILifecycle,
 } from '@aurora/contracts';
 
+// -------------------------------------------------------------------------
+// Service Registry
+// -------------------------------------------------------------------------
 export {
   ServiceRegistry,
   ServiceRegistryError,
   ServiceAlreadyRegisteredError,
   ServiceNotFoundError,
-  InvalidServiceRegistrationError
+  InvalidServiceRegistrationError,
 } from './services/ServiceRegistry';
 
-// TODO: Implement Configuration Manager
-export class ConfigurationManager implements IConfiguration {
-  get(): any {
-    return null;
-  }
-  set() {}
-  has() {
-    return false;
-  }
-}
+export { ModuleLoader, ModuleLoadError } from './services/ModuleLoader';
 
-// TODO: Implement Logging Manager
-export class Logger implements ILogger {
-  debug() {}
-  info() {}
-  warn() {}
-  error() {}
-}
+export { ResourceManager, ResourceError } from './services/ResourceManager';
 
-// TODO: Implement Scheduler Manager
-export class Scheduler implements IScheduler {
-  schedule() {
-    return () => {};
-  }
-  delay() {}
-}
+// -------------------------------------------------------------------------
+// Configuration
+// -------------------------------------------------------------------------
+export * from './config';
 
-// Future Infrastructure Modules stubs
-// TODO: Implement Dependency Injection Container
-// TODO: Implement Module Loader
-// TODO: Implement Resource Manager
-// TODO: Implement Permission Manager
-// TODO: Implement State Manager
+// -------------------------------------------------------------------------
+// Event Bus
+// -------------------------------------------------------------------------
+export * from './events';
 
+// -------------------------------------------------------------------------
+// Logging
+// -------------------------------------------------------------------------
+export * from './logging';
+
+// -------------------------------------------------------------------------
+// Scheduler
+// -------------------------------------------------------------------------
+export * from './scheduler';
+
+// -------------------------------------------------------------------------
+// State Manager
+// -------------------------------------------------------------------------
+export * from './state';
+
+// -------------------------------------------------------------------------
+// Kernel composition root + builder
+// -------------------------------------------------------------------------
+export * from './kernel/EngineKernel';
+export * from './kernel/KernelBuilder';
+export * from './kernel/KernelDiagnostics';
+export * from './kernel/KernelEvents';
+export * from './kernel/KernelComposition';
+
+// -------------------------------------------------------------------------
+// Dependency Injection
+// -------------------------------------------------------------------------
 export * from './dependency/index';
-

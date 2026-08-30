@@ -5,9 +5,7 @@
     "rootDir": "src",
     "tsBuildInfoFile": "./out/tsconfig.tsbuildinfo"
   },
-  "include": [
-    "src/**/*"
-  ],
+  "include": ["src/**/*"],
   "references": [
     {
       "path": "../../packages/sdk"

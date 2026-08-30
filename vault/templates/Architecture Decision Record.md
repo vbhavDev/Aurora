@@ -2,14 +2,14 @@
 
 ## Metadata
 
-| Field        | Value              |
-| ------------ | ------------------ |
-| **Status**   | Proposed / Accepted / Deprecated / Superseded |
-| **Date**     | {{date}}           |
-| **Author**   | {{author}}         |
-| **Deciders** |                    |
-| **Supersedes** |                  |
-| **Superseded by** |               |
+| Field             | Value                                         |
+| ----------------- | --------------------------------------------- |
+| **Status**        | Proposed / Accepted / Deprecated / Superseded |
+| **Date**          | {{date}}                                      |
+| **Author**        | {{author}}                                    |
+| **Deciders**      |                                               |
+| **Supersedes**    |                                               |
+| **Superseded by** |                                               |
 
 ## Context
 
@@ -27,20 +27,20 @@ What is the issue that we're seeing that motivates this decision or change?
 **Description:**
 
 **Pros:**
-- 
+-
 
 **Cons:**
-- 
+-
 
 ### Option B — {{name}}
 
 **Description:**
 
 **Pros:**
-- 
+-
 
 **Cons:**
-- 
+-
 
 ## Decision
 
@@ -54,15 +54,15 @@ Why is this decision the best option given the context and decision drivers?
 
 ### Positive
 
-- 
+-
 
 ### Negative
 
-- 
+-
 
 ### Risks
 
-- 
+-
 
 ## Related
 

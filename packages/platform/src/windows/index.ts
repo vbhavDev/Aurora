@@ -15,7 +15,7 @@ export class WindowsPlatformAdapter implements IPlatformAdapter {
       close: () => {},
       resize: () => {},
       show: () => {},
-      hide: () => {}
+      hide: () => {},
     };
   }
 }

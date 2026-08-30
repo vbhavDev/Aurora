@@ -12,12 +12,15 @@ tags:
 # Aurora SDK
 
 ## Purpose
+
 Expose standardized development APIs, typescript schemas, and compiler rules to extension developers.
 
 ## Scope
+
 Includes API bindings for components, custom plugins, CLI helpers, and themes compile configurations.
 
 ## Responsibilities
+
 - Provide unified TypeScript type declarations.
 - Standardize manifest structure validation.
 - Expose runtime APIs safely.
@@ -33,9 +36,11 @@ graph TD
 ```
 
 ## Future Expansion
+
 - Emulation runtime tools for testing layouts locally.
 
 ## References
+
 - [[Component SDK]]
 - [[Plugin SDK]]
 - [[Theme SDK]]

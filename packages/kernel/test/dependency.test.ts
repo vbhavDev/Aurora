@@ -76,9 +76,15 @@ describe('Dependency Injection Provider Model', () => {
       const token = new InjectionToken<string>('T');
       expect(() => validateDescriptor({} as any)).toThrow(ProviderValidationError);
       expect(() => validateDescriptor({ token: 'string-token' })).toThrow(ProviderValidationError);
-      expect(() => validateDescriptor({ token, optional: 'yes' as any })).toThrow(ProviderValidationError);
-      expect(() => validateDescriptor({ token, lazy: 'no' as any })).toThrow(ProviderValidationError);
-      expect(() => validateDescriptor({ token, collection: 1 as any })).toThrow(ProviderValidationError);
+      expect(() => validateDescriptor({ token, optional: 'yes' as any })).toThrow(
+        ProviderValidationError
+      );
+      expect(() => validateDescriptor({ token, lazy: 'no' as any })).toThrow(
+        ProviderValidationError
+      );
+      expect(() => validateDescriptor({ token, collection: 1 as any })).toThrow(
+        ProviderValidationError
+      );
       expect(() => validateDescriptor(null)).toThrow(ProviderValidationError);
     });
   });

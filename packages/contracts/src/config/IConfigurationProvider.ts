@@ -1,5 +1,7 @@
 // packages/contracts/src/config/IConfigurationProvider.ts
 
+import { ConfigurationSource } from './ConfigurationSource';
+
 /**
  * Provider that loads configuration data from a source.
  * It returns a plain object mapping fully qualified keys to unknown values.
@@ -11,6 +13,3 @@ export interface IConfigurationProvider {
   /** Load configuration values. */
   load(): Promise<Record<string, unknown>>;
 }
-
-// Export type for source enum used above
-export type { ConfigurationSource } from './ConfigurationSource';

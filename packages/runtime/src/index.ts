@@ -7,9 +7,10 @@ export function getMetadata() {
   const parsed = parseVersion(packageVersion);
   return {
     name: '@aurora/runtime',
-    purpose: 'Coordination runtime managing workspaces, active scenes, layering logic, components sandboxes, and theme state variables.',
+    purpose:
+      'Coordination runtime managing workspaces, active scenes, layering logic, components sandboxes, and theme state variables.',
     version: packageVersion,
-    versionInfo: parsed
+    versionInfo: parsed,
   };
 }
 
@@ -30,7 +31,7 @@ export class WorkspaceManager {
     this.activeWorkspace = {
       id,
       name: 'Default Workspace',
-      windows: []
+      windows: [],
     };
     return this.activeWorkspace;
   }

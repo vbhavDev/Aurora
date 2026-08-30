@@ -137,9 +137,7 @@ export class GraphAlgorithms {
     }
     pathIds.reverse();
 
-    const pathNodes = pathIds
-      .map((id) => nodes.get(id))
-      .filter((n): n is IDependencyNode => !!n);
+    const pathNodes = pathIds.map((id) => nodes.get(id)).filter((n): n is IDependencyNode => !!n);
 
     return { nodes: pathNodes };
   }

@@ -2,15 +2,15 @@
 
 ## Metadata
 
-| Field            | Value        |
-| ---------------- | ------------ |
-| **Version**      | 0.1.0        |
-| **Status**       | Draft / Review / Stable / Deprecated |
-| **Author**       | {{author}}   |
-| **Date**         | {{date}}     |
-| **Theme ID**     |              |
-| **Base Theme**   | None / Light / Dark |
-| **Min Aurora Version** |        |
+| Field                  | Value                                |
+| ---------------------- | ------------------------------------ |
+| **Version**            | 0.1.0                                |
+| **Status**             | Draft / Review / Stable / Deprecated |
+| **Author**             | {{author}}                           |
+| **Date**               | {{date}}                             |
+| **Theme ID**           |                                      |
+| **Base Theme**         | None / Light / Dark                  |
+| **Min Aurora Version** |                                      |
 
 ## Overview
 
@@ -20,48 +20,48 @@ Brief description of the theme's visual identity and design philosophy.
 
 ### Colour Palette
 
-| Token          | Light Mode | Dark Mode | Usage       |
-| -------------- | ---------- | --------- | ----------- |
-| `--primary`    |            |           |             |
-| `--secondary`  |            |           |             |
-| `--background` |            |           |             |
-| `--surface`    |            |           |             |
-| `--text`       |            |           |             |
-| `--accent`     |            |           |             |
-| `--error`      |            |           |             |
-| `--warning`    |            |           |             |
-| `--success`    |            |           |             |
+| Token          | Light Mode | Dark Mode | Usage |
+| -------------- | ---------- | --------- | ----- |
+| `--primary`    |            |           |       |
+| `--secondary`  |            |           |       |
+| `--background` |            |           |       |
+| `--surface`    |            |           |       |
+| `--text`       |            |           |       |
+| `--accent`     |            |           |       |
+| `--error`      |            |           |       |
+| `--warning`    |            |           |       |
+| `--success`    |            |           |       |
 
 ### Typography
 
-| Token           | Font Family | Weight | Size | Line Height |
-| --------------- | ----------- | ------ | ---- | ----------- |
-| `--heading-1`   |             |        |      |             |
-| `--heading-2`   |             |        |      |             |
-| `--body`        |             |        |      |             |
-| `--caption`     |             |        |      |             |
-| `--monospace`   |             |        |      |             |
+| Token         | Font Family | Weight | Size | Line Height |
+| ------------- | ----------- | ------ | ---- | ----------- |
+| `--heading-1` |             |        |      |             |
+| `--heading-2` |             |        |      |             |
+| `--body`      |             |        |      |             |
+| `--caption`   |             |        |      |             |
+| `--monospace` |             |        |      |             |
 
 ### Spacing Scale
 
-| Token    | Value |
-| -------- | ----- |
-| `--xs`   |       |
-| `--sm`   |       |
-| `--md`   |       |
-| `--lg`   |       |
-| `--xl`   |       |
+| Token  | Value |
+| ------ | ----- |
+| `--xs` |       |
+| `--sm` |       |
+| `--md` |       |
+| `--lg` |       |
+| `--xl` |       |
 
 ### Border & Radius
 
-| Token              | Value |
-| ------------------ | ----- |
-| `--radius-sm`      |       |
-| `--radius-md`      |       |
-| `--radius-lg`      |       |
-| `--radius-full`    |       |
-| `--border-width`   |       |
-| `--border-color`   |       |
+| Token            | Value |
+| ---------------- | ----- |
+| `--radius-sm`    |       |
+| `--radius-md`    |       |
+| `--radius-lg`    |       |
+| `--radius-full`  |       |
+| `--border-width` |       |
+| `--border-color` |       |
 
 ### Shadows & Elevation
 
@@ -73,11 +73,11 @@ Brief description of the theme's visual identity and design philosophy.
 
 ## Animations
 
-| Token              | Duration | Easing | Usage |
-| ------------------ | -------- | ------ | ----- |
-| `--transition-fast`|          |        |       |
-| `--transition-base`|          |        |       |
-| `--transition-slow`|          |        |       |
+| Token               | Duration | Easing | Usage |
+| ------------------- | -------- | ------ | ----- |
+| `--transition-fast` |          |        |       |
+| `--transition-base` |          |        |       |
+| `--transition-slow` |          |        |       |
 
 ## Component Overrides
 
@@ -94,11 +94,11 @@ Brief description of the theme's visual identity and design philosophy.
 
 ### Wallpapers / Backgrounds
 
-- 
+-
 
 ### Fonts (Bundled)
 
-- 
+-
 
 ## Accessibility
 

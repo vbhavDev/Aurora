@@ -3,7 +3,7 @@ import {
   ServiceRegistry,
   ServiceAlreadyRegisteredError,
   ServiceNotFoundError,
-  InvalidServiceRegistrationError
+  InvalidServiceRegistrationError,
 } from '../src/services/ServiceRegistry';
 import { ServiceToken, IServiceDescriptor } from '@aurora/contracts';
 import { LifecycleManager } from '../src/lifecycle/LifecycleManager';
@@ -52,7 +52,7 @@ describe('ServiceRegistry', () => {
       registrationOrder: 100,
       singleton: true,
       tags: ['tag1'],
-      version: '1.0.0'
+      version: '1.0.0',
     };
 
     registry.register(descriptor);
@@ -84,13 +84,13 @@ describe('ServiceRegistry', () => {
 
   it('should allow replacement when allowReplacement option is true', async () => {
     const registry = new ServiceRegistry();
-    
+
     let disposeCalledCount = 0;
     const disposableService = {
       value: 'v1',
       dispose: () => {
         disposeCalledCount++;
-      }
+      },
     };
     const service2 = new DummyService('v2');
 
@@ -147,7 +147,7 @@ describe('ServiceRegistry', () => {
     const registry = new ServiceRegistry();
     const disposeSpy = vi.fn();
     const disposableService = {
-      dispose: disposeSpy
+      dispose: disposeSpy,
     };
 
     const Token = new ServiceToken<any>('Disposable');
@@ -170,7 +170,7 @@ describe('ServiceRegistry', () => {
             resolve();
           };
         });
-      }
+      },
     };
 
     const Token = new ServiceToken<any>('AsyncDisposable');
@@ -195,14 +195,14 @@ describe('ServiceRegistry', () => {
         return new Promise<void>((resolve) => {
           resolveDisposal = resolve;
         });
-      }
+      },
     };
 
     const Token = new ServiceToken<any>('Concurrent');
     registry.register(Token, asyncDisposableService);
 
     const p1 = registry.unregister(Token);
-    // Directly trying to unregister again on the same token will throw ServiceNotFoundError 
+    // Directly trying to unregister again on the same token will throw ServiceNotFoundError
     // because it is deleted from the descriptors map synchronously, but the active disposal promise is tracked.
     // Let's verify that the active disposal promise was registered and can be awaited during registry dispose()
     const pDisposeRegistry = registry.dispose();
@@ -222,18 +222,18 @@ describe('ServiceRegistry', () => {
     const service1 = {
       dispose: () => {
         order.push('s1');
-      }
+      },
     };
     const service2 = {
       dispose: () => {
         order.push('s2');
-      }
+      },
     };
     const service3 = {
       dispose: () => {
         order.push('s3');
         throw new Error('disposal error');
-      }
+      },
     };
 
     const T1 = new ServiceToken<any>('T1');
@@ -280,7 +280,7 @@ describe('ServiceRegistry', () => {
       const disposeSpy = vi.fn();
 
       const service = {
-        dispose: disposeSpy
+        dispose: disposeSpy,
       };
       registry.register(DummyToken, service);
 
@@ -329,13 +329,13 @@ describe('ServiceRegistry', () => {
               resolve();
             };
           });
-        }
+        },
       };
 
       registry.register(DummyToken, asyncDisposable);
 
       const replacementResult = registry.register(DummyToken, new DummyService('new'), {
-        allowReplacement: true
+        allowReplacement: true,
       });
 
       expect(replacementResult).toBeInstanceOf(Promise);
@@ -353,7 +353,7 @@ describe('ServiceRegistry', () => {
 
       registry.register(Token, service, {
         tags: ['frozen-tag'],
-        scope: { owner: 'team-a', module: 'core' }
+        scope: { owner: 'team-a', module: 'core' },
       });
 
       const desc = registry.getAll()[0];
@@ -393,13 +393,13 @@ describe('ServiceRegistry', () => {
               resolve();
             };
           });
-        }
+        },
       };
 
       const secondService = {
         dispose: () => {
           executionOrder.push('second');
-        }
+        },
       };
 
       const T1 = new ServiceToken<any>('T1');
@@ -413,7 +413,7 @@ describe('ServiceRegistry', () => {
       const disposePromise = registry.dispose();
 
       // Wait a tick to allow the first await to resolve and proceed to the second service's dispose call
-      await new Promise(resolve => setTimeout(resolve, 5));
+      await new Promise((resolve) => setTimeout(resolve, 5));
 
       // Since T2 has sync disposal, it runs immediately. Then T1's dispose is called and blocks.
       expect(executionOrder).toEqual(['second', 'first-start']);
@@ -425,4 +425,3 @@ describe('ServiceRegistry', () => {
     });
   });
 });
-

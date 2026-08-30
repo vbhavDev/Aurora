@@ -1,9 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import {
-  InjectionToken,
-  ServiceLifetime,
-  ProviderDefinition,
-} from '@aurora/contracts';
+import { InjectionToken, ServiceLifetime, ProviderDefinition } from '@aurora/contracts';
 import {
   GraphBuilder,
   TopologicalSorter,
@@ -187,7 +183,10 @@ describe('Dependency Graph Foundation', () => {
       expect(result.graph!.getProviderCount()).toBe(50);
       expect(result.graph!.getEdgeCount()).toBe(49);
 
-      const sorted = TopologicalSorter.sort(result.graph!.getNodes(), (result.graph! as any)._outgoingAdjacency);
+      const sorted = TopologicalSorter.sort(
+        result.graph!.getNodes(),
+        (result.graph! as any)._outgoingAdjacency
+      );
       expect(sorted.length).toBe(50);
       expect(sorted[0]).toBe(tokens[count - 1]); // The final leaf node in the chain
     });
@@ -353,8 +352,12 @@ describe('Dependency Graph Foundation', () => {
       expect(circularErrors.length).toBe(2);
 
       const formattedPaths = circularErrors.map((e) => DependencyPathFormatter.format(e.path!));
-      expect(formattedPaths).toContain('InjectionToken(A) -> InjectionToken(B) -> InjectionToken(A)');
-      expect(formattedPaths).toContain('InjectionToken(C) -> InjectionToken(D) -> InjectionToken(C)');
+      expect(formattedPaths).toContain(
+        'InjectionToken(A) -> InjectionToken(B) -> InjectionToken(A)'
+      );
+      expect(formattedPaths).toContain(
+        'InjectionToken(C) -> InjectionToken(D) -> InjectionToken(C)'
+      );
     });
   });
 
@@ -394,7 +397,9 @@ describe('Dependency Graph Foundation', () => {
       expect(report).toContain('Aurora Dependency Graph Diagnostics Report');
       expect(report).toContain('Total Providers: 3');
       expect(report).toContain('Total Edges:     2');
-      expect(report).toContain('Longest Dependency Chain: InjectionToken(A) -> InjectionToken(B) -> InjectionToken(C)');
+      expect(report).toContain(
+        'Longest Dependency Chain: InjectionToken(A) -> InjectionToken(B) -> InjectionToken(C)'
+      );
       expect(report).toContain('Validation Status: VALID');
     });
   });

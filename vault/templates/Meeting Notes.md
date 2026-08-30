@@ -2,14 +2,14 @@
 
 ## Metadata
 
-| Field           | Value        |
-| --------------- | ------------ |
-| **Date**        | {{date}}     |
-| **Time**        |              |
-| **Duration**    |              |
-| **Facilitator** |              |
-| **Note Taker**  |              |
-| **Location**    |              |
+| Field           | Value    |
+| --------------- | -------- |
+| **Date**        | {{date}} |
+| **Time**        |          |
+| **Duration**    |          |
+| **Facilitator** |          |
+| **Note Taker**  |          |
+| **Location**    |          |
 
 ## Attendees
 
@@ -26,22 +26,22 @@
 
 ### Topic 1
 
-- 
+-
 
 ### Topic 2
 
-- 
+-
 
 ### Topic 3
 
-- 
+-
 
 ## Decisions Made
 
-| # | Decision | Owner | Deadline |
-| - | -------- | ----- | -------- |
-| 1 |          |       |          |
-| 2 |          |       |          |
+| #   | Decision | Owner | Deadline |
+| --- | -------- | ----- | -------- |
+| 1   |          |       |          |
+| 2   |          |       |          |
 
 ## Action Items
 
@@ -50,7 +50,7 @@
 
 ## Open Questions
 
-- 
+-
 
 ## Next Meeting
 

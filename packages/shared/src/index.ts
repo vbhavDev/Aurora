@@ -14,7 +14,7 @@ export function parseVersion(versionStr: string): VersionInfo {
   return {
     major: parts[0] || 0,
     minor: parts[1] || 0,
-    patch: parts[2] || 0
+    patch: parts[2] || 0,
   };
 }
 
@@ -24,7 +24,8 @@ export function parseVersion(versionStr: string): VersionInfo {
 export function getMetadata() {
   return {
     name: '@aurora/shared',
-    purpose: 'Common utilities, helpers, type declarations, and configuration schemas shared across all Aurora packages.',
-    version: packageVersion
+    purpose:
+      'Common utilities, helpers, type declarations, and configuration schemas shared across all Aurora packages.',
+    version: packageVersion,
   };
 }

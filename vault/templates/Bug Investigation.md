@@ -2,15 +2,15 @@
 
 ## Metadata
 
-| Field          | Value        |
-| -------------- | ------------ |
-| **Status**     | Investigating / Root Cause Found / Fix In Progress / Resolved / Won't Fix |
-| **Severity**   | Critical / High / Medium / Low |
-| **Reporter**   | {{author}}   |
-| **Date**       | {{date}}     |
-| **Assignee**   |              |
-| **Issue/PR**   |              |
-| **Affected Version** |        |
+| Field                | Value                                                                     |
+| -------------------- | ------------------------------------------------------------------------- |
+| **Status**           | Investigating / Root Cause Found / Fix In Progress / Resolved / Won't Fix |
+| **Severity**         | Critical / High / Medium / Low                                            |
+| **Reporter**         | {{author}}                                                                |
+| **Date**             | {{date}}                                                                  |
+| **Assignee**         |                                                                           |
+| **Issue/PR**         |                                                                           |
+| **Affected Version** |                                                                           |
 
 ## Summary
 
@@ -18,12 +18,12 @@ One-line description of the bug.
 
 ## Environment
 
-| Field        | Value |
-| ------------ | ----- |
-| **OS**       |       |
-| **Aurora Version** |  |
-| **GPU Driver** |     |
-| **Hardware** |       |
+| Field              | Value |
+| ------------------ | ----- |
+| **OS**             |       |
+| **Aurora Version** |       |
+| **GPU Driver**     |       |
+| **Hardware**       |       |
 
 ## Steps to Reproduce
 
@@ -47,7 +47,7 @@ What actually happens.
 
 ### Initial Analysis
 
-- 
+-
 
 ### Logs / Stack Traces
 
@@ -79,7 +79,7 @@ Describe the fix approach.
 
 ### Regression Risk
 
-- 
+-
 
 ## Verification
 
@@ -95,12 +95,12 @@ If a workaround exists, describe it here.
 
 ## Timeline
 
-| Date | Event |
-| ---- | ----- |
-|      | Reported |
+| Date | Event                 |
+| ---- | --------------------- |
+|      | Reported              |
 |      | Root cause identified |
-|      | Fix merged |
-|      | Released in version |
+|      | Fix merged            |
+|      | Released in version   |
 
 ## Related
 

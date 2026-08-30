@@ -15,7 +15,7 @@ export class MacOSPlatformAdapter implements IPlatformAdapter {
       close: () => {},
       resize: () => {},
       show: () => {},
-      hide: () => {}
+      hide: () => {},
     };
   }
 }

@@ -2,7 +2,7 @@ import { IDependencyNode } from '@aurora/contracts';
 import { IProviderExecutor } from './IProviderExecutor';
 import { ResolutionContext } from './ResolutionContext';
 import { ResolverPipeline } from './ResolverPipeline';
-import { UnsupportedProviderError, AliasResolutionError } from '../errors';
+import { UnsupportedProviderError, AliasResolutionError } from '../errors/resolver';
 
 /**
  * Executor for AliasProvider definitions.

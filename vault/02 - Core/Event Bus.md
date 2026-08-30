@@ -12,17 +12,21 @@ tags:
 # Event Bus
 
 ## Purpose
+
 Provide a high-performance, decoupled event communication pipeline connecting all engine layers.
 
 ## Scope
+
 Covers event subscription interfaces, message packets routing rules, and process boundaries bridges.
 
 ## Responsibilities
+
 - Dispatch event packets containing system metrics or user interactions.
 - Prevent slow consumer plugins from stalling critical message loops.
 - Enforce publisher namespace boundaries.
 
 ## Core Concepts
+
 - **Namespaced Channels**: Restricting events (e.g. `system.metrics`) to approved subscribers.
 - **Unbuffered Dispatching**: Rapid routing utilizing direct IPC interfaces.
 
@@ -34,8 +38,10 @@ graph LR
 ```
 
 ## Future Expansion
+
 - Telemetry metrics capture hooks.
 
 ## References
+
 - [[Kernel]]
 - [[Security Model]]

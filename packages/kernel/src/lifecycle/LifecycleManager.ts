@@ -3,7 +3,7 @@ import {
   LifecycleState,
   LifecycleEvent,
   LifecycleContext,
-  LifecycleHook
+  LifecycleHook,
 } from '@aurora/contracts';
 
 /**
@@ -33,7 +33,9 @@ export class LifecycleTransitionError extends LifecycleError {
  */
 export class LifecycleConcurrencyError extends LifecycleError {
   constructor(activeTransition: string, requestedTransition: string) {
-    super(`Cannot perform transition '${requestedTransition}' while transition '${activeTransition}' is currently in progress`);
+    super(
+      `Cannot perform transition '${requestedTransition}' while transition '${activeTransition}' is currently in progress`
+    );
     this.name = 'LifecycleConcurrencyError';
     Object.setPrototypeOf(this, new.target.prototype);
   }
@@ -46,7 +48,8 @@ export class LifecycleManager implements ILifecycle {
   private context: LifecycleContext;
   private hooks: Map<LifecycleEvent, LifecycleHook[]> = new Map();
   private activeTransition: { type: string; promise: Promise<void> } | null = null;
-  private waiters: { state: LifecycleState; resolve: () => void; reject: (err: Error) => void }[] = [];
+  private waiters: { state: LifecycleState; resolve: () => void; reject: (err: Error) => void }[] =
+    [];
 
   constructor() {
     this.context = {
@@ -55,9 +58,9 @@ export class LifecycleManager implements ILifecycle {
       transitionCount: 0,
       timestamps: {
         created: Date.now(),
-        lastTransition: Date.now()
+        lastTransition: Date.now(),
       },
-      failureReason: null
+      failureReason: null,
     };
   }
 
@@ -74,7 +77,7 @@ export class LifecycleManager implements ILifecycle {
   getContext(): Readonly<LifecycleContext> {
     return Object.freeze({
       ...this.context,
-      timestamps: Object.freeze({ ...this.context.timestamps })
+      timestamps: Object.freeze({ ...this.context.timestamps }),
     });
   }
 
@@ -157,7 +160,9 @@ export class LifecycleManager implements ILifecycle {
       return Promise.resolve();
     }
     if (this.context.currentState === 'Failed' && state !== 'Failed') {
-      return Promise.reject(this.context.failureReason || new LifecycleError('Lifecycle is in Failed state'));
+      return Promise.reject(
+        this.context.failureReason || new LifecycleError('Lifecycle is in Failed state')
+      );
     }
     return new Promise<void>((resolve, reject) => {
       this.waiters.push({ state, resolve, reject });
@@ -178,12 +183,16 @@ export class LifecycleManager implements ILifecycle {
       if (this.activeTransition.type === 'initialize') {
         return this.activeTransition.promise;
       }
-      return Promise.reject(new LifecycleConcurrencyError(this.activeTransition.type, 'initialize'));
+      return Promise.reject(
+        new LifecycleConcurrencyError(this.activeTransition.type, 'initialize')
+      );
     }
 
     // 3. Validate state transition
     if (!this.canTransitionTo('Initializing')) {
-      return Promise.reject(new LifecycleTransitionError(this.context.currentState, 'Initializing'));
+      return Promise.reject(
+        new LifecycleTransitionError(this.context.currentState, 'Initializing')
+      );
     }
 
     const promise = (async () => {
@@ -423,7 +432,9 @@ export class LifecycleManager implements ILifecycle {
       if (waiter.state === state) {
         waiter.resolve();
       } else if (state === 'Failed' && waiter.state !== 'Failed') {
-        waiter.reject(this.context.failureReason || new LifecycleError('Lifecycle transitioned to Failed state'));
+        waiter.reject(
+          this.context.failureReason || new LifecycleError('Lifecycle transitioned to Failed state')
+        );
       } else {
         remainingWaiters.push(waiter);
       }

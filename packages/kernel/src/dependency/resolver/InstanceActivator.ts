@@ -1,4 +1,4 @@
-import { ConstructorInjectionError } from '../errors';
+import { ConstructorInjectionError } from '../errors/resolver';
 
 /**
  * Responsible for invoking constructors and centralizing object creation.
@@ -8,10 +8,7 @@ export class InstanceActivator {
   /**
    * Instantiates a class constructor with pre-resolved arguments.
    */
-  public activate<T>(
-    clazz: new (...args: any[]) => T,
-    args: any[]
-  ): T {
+  public activate<T>(clazz: new (...args: any[]) => T, args: any[]): T {
     try {
       return new clazz(...args);
     } catch (error: any) {

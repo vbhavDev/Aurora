@@ -63,10 +63,7 @@ export class ResolutionContext {
   /**
    * Returns a new child ResolutionContext with incremented depth and updated path.
    */
-  public withChild(
-    provider: ProviderDefinition<any>,
-    token: any
-  ): ResolutionContext {
+  public withChild(provider: ProviderDefinition<any>, token: any): ResolutionContext {
     return new ResolutionContext({
       provider,
       rootProvider: this.rootProvider,

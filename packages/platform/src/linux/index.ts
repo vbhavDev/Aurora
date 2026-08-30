@@ -15,7 +15,7 @@ export class LinuxPlatformAdapter implements IPlatformAdapter {
       close: () => {},
       resize: () => {},
       show: () => {},
-      hide: () => {}
+      hide: () => {},
     };
   }
 }

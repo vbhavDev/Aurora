@@ -17,16 +17,18 @@ export class KernelEvents {
     this._lifecycle = lifecycle;
     this._resolver = resolver;
     // Reuse the same underlying emitter from the resolver for all kernel events.
-    this._emitter = (resolver as any)._events as ResolverEventEmitter;
+    this._emitter = resolver.getEvents();
 
     // Forward lifecycle events using the emitter's on/off mechanism.
     // Consumers will subscribe via KernelEvents#on/off.
-    this._lifecycle.on('Shutdown', () => this._emitter.emit('resolution:success', {
-      token: 'kernel:shutdown',
-      instance: null,
-      durationMs: 0,
-      context: {} as any
-    }));
+    this._lifecycle.on('Shutdown', () =>
+      this._emitter.emit('resolution:success', {
+        token: 'kernel:shutdown',
+        instance: null,
+        durationMs: 0,
+        context: {} as any,
+      })
+    );
   }
 
   /** Register a listener for a kernel event. */

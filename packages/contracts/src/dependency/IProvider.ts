@@ -44,7 +44,11 @@ export interface ValueProvider<T = any> extends IProvider<T> {
  * Provides a service by executing a factory function.
  */
 export interface FactoryProvider<T = any> extends IProvider<T> {
-  readonly lifetime: ServiceLifetime.Factory | ServiceLifetime.Singleton | ServiceLifetime.Transient | ServiceLifetime.Scoped;
+  readonly lifetime:
+    | ServiceLifetime.Factory
+    | ServiceLifetime.Singleton
+    | ServiceLifetime.Transient
+    | ServiceLifetime.Scoped;
 
   /**
    * The factory function that constructs the service instance.
@@ -82,7 +86,4 @@ export interface AliasProvider<T = any> extends IProvider<T> {
  * A union type of all valid provider definitions.
  */
 export type ProviderDefinition<T = any> =
-  | ValueProvider<T>
-  | FactoryProvider<T>
-  | ClassProvider<T>
-  | AliasProvider<T>;
+  ValueProvider<T> | FactoryProvider<T> | ClassProvider<T> | AliasProvider<T>;

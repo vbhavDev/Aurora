@@ -2,14 +2,14 @@
 
 ## Metadata
 
-| Field           | Value        |
-| --------------- | ------------ |
-| **Version**     | 0.1.0        |
-| **Status**      | Draft / Review / Stable / Deprecated |
-| **Author**      | {{author}}   |
-| **Date**        | {{date}}     |
-| **Package**     |              |
-| **Dependencies**|              |
+| Field            | Value                                |
+| ---------------- | ------------------------------------ |
+| **Version**      | 0.1.0                                |
+| **Status**       | Draft / Review / Stable / Deprecated |
+| **Author**       | {{author}}                           |
+| **Date**         | {{date}}                             |
+| **Package**      |                                      |
+| **Dependencies** |                                      |
 
 ## Overview
 
@@ -65,11 +65,11 @@ Which layer does this component belong to? How does it interact with the scene g
 
 ### GPU Requirements
 
-- 
+-
 
 ### Animation Behaviour
 
-- 
+-
 
 ### Theming
 
@@ -79,10 +79,10 @@ Which layer does this component belong to? How does it interact with the scene g
 
 ## Lifecycle
 
-1. **Created** — 
-2. **Mounted** — 
-3. **Updated** — 
-4. **Destroyed** — 
+1. **Created** —
+2. **Mounted** —
+3. **Updated** —
+4. **Destroyed** —
 
 ## Platform Considerations
 
@@ -101,15 +101,15 @@ Which layer does this component belong to? How does it interact with the scene g
 
 ### Unit Tests
 
-- 
+-
 
 ### Integration Tests
 
-- 
+-
 
 ### Visual Regression
 
-- 
+-
 
 ## Examples
 

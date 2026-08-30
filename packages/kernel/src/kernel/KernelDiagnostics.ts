@@ -1,8 +1,9 @@
 // src/kernel/KernelDiagnostics.ts
 import { LifecycleManager } from '../lifecycle/LifecycleManager';
 import { ServiceRegistry } from '../services/ServiceRegistry';
-import { DependencyGraph } from '../dependency/graph/DependencyGraph';
+import { IDependencyGraph } from '@aurora/contracts';
 import { ResolverPipeline } from '../dependency/resolver/ResolverPipeline';
+import { ConfigurationManager } from '../config/ConfigurationManager';
 
 /**
  * Provides an immutable snapshot of kernel diagnostics.
@@ -12,8 +13,9 @@ export class KernelDiagnostics {
   constructor(
     private readonly lifecycle: LifecycleManager,
     private readonly registry: ServiceRegistry,
-    private readonly graph: DependencyGraph,
-    private readonly resolver: ResolverPipeline
+    private readonly graph: IDependencyGraph,
+    private readonly resolver: ResolverPipeline,
+    private readonly configurationManager: ConfigurationManager
   ) {}
 
   /** Returns a snapshot of all diagnostics. */
@@ -24,16 +26,14 @@ export class KernelDiagnostics {
       nodeCount: this.graph.getProviderCount(),
       edgeCount: this.graph.getEdgeCount(),
       hasCycles: this.graph.containsCycle(),
-      cycles: this.graph.getCycles()
+      cycles: this.graph.getCycles(),
     };
-    // Resolver internal stats are not exported directly; we assume a method exists.
-    // For now, expose an empty placeholder.
-    const resolverStats: any = {};
     return Object.freeze({
       lifecycle: lifecycleContext,
       services,
       graph: Object.freeze(graphInfo),
-      resolver: resolverStats
+      resolver: this.resolver.getStats(),
+      configuration: this.configurationManager.getDiagnostics(),
     });
   }
 }

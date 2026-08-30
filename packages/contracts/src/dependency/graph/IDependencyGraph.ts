@@ -44,7 +44,10 @@ export interface IDependencyGraph {
    * Finds the shortest dependency path from a dependent token to a dependency token.
    * Returns undefined if no path exists.
    */
-  findPath(fromToken: InjectionIdentifier<any>, toToken: InjectionIdentifier<any>): DependencyPath | undefined;
+  findPath(
+    fromToken: InjectionIdentifier<any>,
+    toToken: InjectionIdentifier<any>
+  ): DependencyPath | undefined;
 
   /**
    * Checks if the graph contains any cycles.

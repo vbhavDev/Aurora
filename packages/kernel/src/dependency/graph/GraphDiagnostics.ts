@@ -55,7 +55,7 @@ export class GraphDiagnostics {
 
   private static findLongestChain(graph: IDependencyGraph): string[] {
     const nodes = graph.getNodes();
-    
+
     // We need the outgoing adjacency mapping
     const outgoing = new Map<string, Set<string>>();
     for (const node of nodes.values()) {

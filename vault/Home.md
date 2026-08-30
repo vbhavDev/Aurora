@@ -18,6 +18,7 @@ Aurora is designed like a game engine for desktop interfaces, enabling developer
 ---
 
 ## 00 - Overview
+
 - [[Vision]] — The core engine vision and targets.
 - [[Project Goals]] — Measurable development targets and standards.
 - [[Aurora Philosophy]] — MODULARITY, REPLACEABILITY, and EXTENSIBILITY.
@@ -25,6 +26,7 @@ Aurora is designed like a game engine for desktop interfaces, enabling developer
 - [[FAQ]] — Frequently asked questions.
 
 ## 01 - Architecture
+
 - [[System Architecture]] — The global layered blueprint.
 - [[Kernel Architecture]] — Service registries, loggers, lifecycle coordination.
 - [[Runtime Architecture]] — Visual managers coordinating workspaces and scenes.
@@ -35,6 +37,7 @@ Aurora is designed like a game engine for desktop interfaces, enabling developer
 - [[Architecture Decisions]] — Architecture Decision Records (ADR) history logs.
 
 ## 02 - Core Systems
+
 - [[Kernel]] — Decoupled system framework services registry.
 - [[Runtime]] — Translation bridges between kernel services and UI components.
 - [[Workspace System]] — Experience layout files, configuration databases.
@@ -47,6 +50,7 @@ Aurora is designed like a game engine for desktop interfaces, enabling developer
 - [[Window Manager]] — Desktop window coordinates and input mapping.
 
 ## 03 - SDK & Tools
+
 - [[Aurora SDK]] — Developer typescript schemas and APIs package.
 - [[Component SDK]] — Build visual widgets utilizing React hooks.
 - [[Plugin SDK]] — Build background scripts with permission access.
@@ -55,6 +59,7 @@ Aurora is designed like a game engine for desktop interfaces, enabling developer
 - [[Package Format]] — Secure `.aurora` archive specifications.
 
 ## 04 - Development
+
 - [[Implementation Roadmap]] — Engineering timeline from day one to public alpha.
 - [[Monorepo]] — Code directory layouts and structure mapping.
 - [[Coding Standards]] — Lint constraints and styling guidelines.
@@ -64,6 +69,7 @@ Aurora is designed like a game engine for desktop interfaces, enabling developer
 - [[Contributing]] — Local onboarding guide.
 
 ## 05 - Future Speculative Ecosystem
+
 - [[Marketplace]] — speculative publishing platform and client integrations.
 - [[Cloud]] — speculative configurations syncing and authentication systems.
 - [[AI]] — speculative layouts prompt generators.
@@ -71,7 +77,9 @@ Aurora is designed like a game engine for desktop interfaces, enabling developer
 - [[Roadmap]] — project progression stages.
 
 ## 06 - Research comparisons
+
 [[Rainmeter]] · [[Wallpaper Engine]] · [[Electron]] · [[Tauri]] · [[Flutter]] · [[VS Code]] · [[Unreal Engine]]
 
 ## 07 - UI & Visual Design
+
 [[UX Principles]] · [[Component Guidelines]] · [[Color System]] · [[Typography]] · [[Motion Design]] · [[Accessibility]] · [[Desktop Experience]]

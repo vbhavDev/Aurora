@@ -2,13 +2,13 @@
 
 ## Metadata
 
-| Field        | Value        |
-| ------------ | ------------ |
-| **Version**  | 0.1.0        |
+| Field        | Value                                |
+| ------------ | ------------------------------------ |
+| **Version**  | 0.1.0                                |
 | **Status**   | Draft / Review / Stable / Deprecated |
-| **Author**   | {{author}}   |
-| **Date**     | {{date}}     |
-| **Scene ID** |              |
+| **Author**   | {{author}}                           |
+| **Date**     | {{date}}                             |
+| **Scene ID** |                                      |
 
 ## Overview
 
@@ -58,11 +58,11 @@ Describe the spatial layout strategy.
 
 ### Entry Animation
 
-- 
+-
 
 ### Exit Animation
 
-- 
+-
 
 ### Intra-Scene Transitions
 
@@ -94,7 +94,7 @@ Describe the spatial layout strategy.
 
 ### Performance Constraints
 
-- 
+-
 
 ## Platform Considerations
 
@@ -114,15 +114,15 @@ Describe the spatial layout strategy.
 
 ### Visual Tests
 
-- 
+-
 
 ### Interaction Tests
 
-- 
+-
 
 ### Performance Benchmarks
 
-- 
+-
 
 ## Mockup
 

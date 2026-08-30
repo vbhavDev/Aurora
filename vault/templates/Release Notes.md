@@ -2,13 +2,13 @@
 
 ## Metadata
 
-| Field              | Value        |
-| ------------------ | ------------ |
-| **Version**        | {{version}}  |
-| **Release Date**   | {{date}}     |
-| **Release Manager**| {{author}}   |
-| **Status**         | Planning / RC / Released |
-| **Codename**       |              |
+| Field               | Value                    |
+| ------------------- | ------------------------ |
+| **Version**         | {{version}}              |
+| **Release Date**    | {{date}}                 |
+| **Release Manager** | {{author}}               |
+| **Status**          | Planning / RC / Released |
+| **Codename**        |                          |
 
 ## Highlights
 
@@ -54,23 +54,23 @@ Brief description.
 
 ### Windows
 
-- 
+-
 
 ### Linux
 
-- 
+-
 
 ### macOS
 
-- 
+-
 
 ## Performance
 
-- 
+-
 
 ## Security
 
-- 
+-
 
 ## Known Issues
 
@@ -86,7 +86,7 @@ Brief description.
 
 ## Contributors
 
-- 
+-
 
 ## Upgrade Guide
 

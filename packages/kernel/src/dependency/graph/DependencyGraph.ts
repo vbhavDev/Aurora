@@ -87,7 +87,10 @@ export class DependencyGraph implements IDependencyGraph {
       .filter(Boolean);
   }
 
-  public findPath(fromToken: InjectionIdentifier<any>, toToken: InjectionIdentifier<any>): DependencyPath | undefined {
+  public findPath(
+    fromToken: InjectionIdentifier<any>,
+    toToken: InjectionIdentifier<any>
+  ): DependencyPath | undefined {
     const fromId = this._tokenToNodeId.get(fromToken);
     const toId = this._tokenToNodeId.get(toToken);
     if (!fromId || !toId) {

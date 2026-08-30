@@ -3,7 +3,7 @@ import { IProviderExecutor } from './IProviderExecutor';
 import { ResolutionContext } from './ResolutionContext';
 import { ResolverPipeline } from './ResolverPipeline';
 import { InstanceActivator } from './InstanceActivator';
-import { UnsupportedProviderError, ConstructorInjectionError } from '../errors';
+import { UnsupportedProviderError, ConstructorInjectionError } from '../errors/resolver';
 
 /**
  * Executor for ClassProvider definitions.

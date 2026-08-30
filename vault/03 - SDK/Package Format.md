@@ -12,12 +12,15 @@ tags:
 # Package Format
 
 ## Purpose
+
 Define the file container structure and manifest schemas used to distribute Aurora extensions.
 
 ## Scope
+
 Applies to compressed archive layouts (`.aurora` files) and json manifest configurations.
 
 ## Responsibilities
+
 - Enforce uniform directory configurations in output archives.
 - Validate permission configurations schemas during installations.
 - Protect package integrity via signature keys.
@@ -36,8 +39,10 @@ Applies to compressed archive layouts (`.aurora` files) and json manifest config
 ```
 
 ## Future Expansion
+
 - Differential download updates support.
 
 ## References
+
 - [[CLI|Aurora CLI]]
 - [[Security Model]]

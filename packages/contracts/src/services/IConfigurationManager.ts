@@ -1,7 +1,9 @@
 // packages/contracts/src/services/IConfigurationManager.ts
 
 import { ServiceToken } from './ServiceToken';
-import { IConfigurationManager } from '../config/IConfigurationManager';
+import { IConfigurationManager as IConfigMgr } from '../config/IConfigurationManager';
 
-/** Token used to retrieve the ConfigurationManager from the ServiceRegistry */
-export const IConfigurationManager = new ServiceToken<IConfigurationManager>('IConfigurationManager');
+export interface IConfigurationManager extends IConfigMgr {}
+export const IConfigurationManager = new ServiceToken<IConfigurationManager>(
+  'IConfigurationManager'
+);

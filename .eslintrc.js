@@ -1,4 +1,4 @@
 module.exports = {
   root: true,
-  extends: ['@aurora/eslint-config']
+  extends: ['@aurora/eslint-config'],
 };

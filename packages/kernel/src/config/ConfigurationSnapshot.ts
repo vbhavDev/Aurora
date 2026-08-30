@@ -1,7 +1,6 @@
 // packages/kernel/src/config/ConfigurationSnapshot.ts
 
-import { IConfigurationSnapshot } from '@aurora/contracts/config';
-import { ConfigurationNamespace } from '@aurora/contracts/config';
+import { IConfigurationSnapshot } from '@aurora/contracts';
 
 /**
  * Immutable snapshot of configuration values.

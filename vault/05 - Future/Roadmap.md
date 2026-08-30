@@ -12,9 +12,11 @@ tags:
 # Future: Roadmap
 
 ## Overview
+
 The Roadmap defines development phases, scheduling targets, and launch priorities for future engine versions.
 
 ## Purpose
+
 Provide clarity to core team developers, SDK builders, and users regarding feature releases.
 
 ## Phase Plan
@@ -33,5 +35,6 @@ gantt
 ```
 
 ## Related Notes
+
 - [[Ideas]]
 - [[Project Goals]]

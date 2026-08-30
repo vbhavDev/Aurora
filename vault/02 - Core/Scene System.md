@@ -12,17 +12,21 @@ tags:
 # Scene System
 
 ## Overview
+
 The Scene System coordinates the activation, alignment, and display state transitions of components layout configurations inside a [[Workspace System|Workspace]].
 
 ## Purpose
+
 Define spatial coordinate mappings, grouping multiple components into functional presets (e.g. productivity layouts vs. system graphics monitors).
 
 ## Responsibilities
+
 - Orchestrate activation and transition actions when scenes switch.
 - Validate positions of [[Desktop Component System|Desktop Components]] inside grid mappings.
 - Register components rendering boundaries configurations.
 
 ## Core Concepts
+
 - **Visual Composition**: A scene is a declarative mapping of components arranged over layout coordinates.
 - **Scene Switch Transitions**: The animation rules (managed by the runtime) executed when loading a different scene layout.
 
@@ -35,9 +39,11 @@ graph LR
 ```
 
 ## Future Expansion
+
 - Automated layouts transitions responsive to system hardware changes.
 
 ## Related Notes
+
 - [[Workspace System]]
 - [[Layer System]]
 - [[Desktop Component System]]

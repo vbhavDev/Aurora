@@ -12,9 +12,11 @@ tags:
 # Glossary
 
 ## Overview
-This document defines the canonical vocabulary used throughout the Aurora Desktop UI Engine project. 
+
+This document defines the canonical vocabulary used throughout the Aurora Desktop UI Engine project.
 
 ## Purpose
+
 Ensure consistent naming conventions across documentation, codebase directories, public APIs, and developer extensions.
 
 ## Core Terminology
@@ -34,5 +36,6 @@ Ensure consistent naming conventions across documentation, codebase directories,
 - **Theme**: A bundle containing design tokens and asset styles.
 
 ## Related Notes
+
 - [[Vision]]
 - [[System Architecture]]

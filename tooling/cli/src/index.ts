@@ -12,9 +12,10 @@ export function getMetadata() {
   const parsed = parseVersion(packageVersion);
   return {
     name: '@aurora/cli',
-    purpose: 'Command-line execution program aiding creators in scaffolding components, compiling theme tokens, and packaging archives.',
+    purpose:
+      'Command-line execution program aiding creators in scaffolding components, compiling theme tokens, and packaging archives.',
     version: packageVersion,
-    versionInfo: parsed
+    versionInfo: parsed,
   };
 }
 

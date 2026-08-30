@@ -2,14 +2,14 @@
 
 ## Metadata
 
-| Field          | Value        |
-| -------------- | ------------ |
-| **Version**    | 0.1.0        |
+| Field          | Value                                |
+| -------------- | ------------------------------------ |
+| **Version**    | 0.1.0                                |
 | **Status**     | Draft / Review / Stable / Deprecated |
-| **Author**     | {{author}}   |
-| **Date**       | {{date}}     |
-| **Module**     |              |
-| **Visibility** | Public / Internal |
+| **Author**     | {{author}}                           |
+| **Date**       | {{date}}                             |
+| **Module**     |                                      |
+| **Visibility** | Public / Internal                    |
 
 ## Overview
 
@@ -32,6 +32,7 @@ aurora.{{module}}.{{api}}
 ### `{{method_name}}`
 
 **Signature:**
+
 ```
 method_name(param1: Type, param2: Type): ReturnType
 ```
@@ -40,9 +41,9 @@ method_name(param1: Type, param2: Type): ReturnType
 
 **Parameters:**
 
-| Name   | Type   | Required | Default | Description |
-| ------ | ------ | -------- | ------- | ----------- |
-|        |        |          |         |             |
+| Name | Type | Required | Default | Description |
+| ---- | ---- | -------- | ------- | ----------- |
+|      |      |          |         |             |
 
 **Returns:**
 
@@ -57,6 +58,7 @@ method_name(param1: Type, param2: Type): ReturnType
 |      |           |             |
 
 **Example:**
+
 ```
 // Usage example
 ```
@@ -83,9 +85,9 @@ method_name(param1: Type, param2: Type): ReturnType
 
 ## Rate Limits / Quotas
 
-| Limit   | Value | Scope  |
-| ------- | ----- | ------ |
-|         |       |        |
+| Limit | Value | Scope |
+| ----- | ----- | ----- |
+|       |       |       |
 
 ## Versioning & Deprecation
 

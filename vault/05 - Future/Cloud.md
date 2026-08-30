@@ -12,12 +12,15 @@ tags:
 # Future: Cloud
 
 ## Overview
+
 Aurora Cloud defines speculative network services enabling configurations backup, multi-device layouts sync, and remote management.
 
 ## Purpose
+
 Allow users to replicate desktop experiences across multiple machines without manually copying workspace files.
 
 ## Speculative Architecture
+
 A secure synchronization service tracking configuration mutations, resolving layout conflicts across displays.
 
 ```mermaid
@@ -27,10 +30,12 @@ graph LR
 ```
 
 ## Future Scope Items
+
 - Zero-knowledge encryption configurations storage.
 - Real-time profile state propagation.
 - Authentication frameworks (GitHub, Discord integrations).
 
 ## Related Notes
+
 - [[Workspace System]]
 - Sync

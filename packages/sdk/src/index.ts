@@ -6,9 +6,10 @@ export function getMetadata() {
   const parsed = parseVersion(packageVersion);
   return {
     name: '@aurora/sdk',
-    purpose: 'Framework-independent developer API and contract bindings for building Aurora modules and hosts integrations.',
+    purpose:
+      'Framework-independent developer API and contract bindings for building Aurora modules and hosts integrations.',
     version: packageVersion,
-    versionInfo: parsed
+    versionInfo: parsed,
   };
 }
 

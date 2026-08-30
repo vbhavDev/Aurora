@@ -14,7 +14,7 @@ export function getMetadata() {
     name: '@aurora/devtools',
     purpose: 'Diagnostic systems telemetry panels, overlay widgets, and profiling interfaces.',
     version: packageVersion,
-    versionInfo: parsed
+    versionInfo: parsed,
   };
 }
 

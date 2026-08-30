@@ -12,12 +12,15 @@ tags:
 # Future: Marketplace
 
 ## Overview
+
 The Marketplace represents a speculative remote package index allowing users to search, download, publish, and review Aurora extensions.
 
 ## Purpose
+
 Provide a secure repository for sharing components, plugins, and themes once the V1 core engine reaches structural maturity.
 
 ## Speculative Architecture
+
 The Marketplace would connect the client to a remote package index, executing download requests safely via the runtime.
 
 ```mermaid
@@ -28,10 +31,12 @@ graph TD
 ```
 
 ## Future Scope Items
+
 - Centralized publisher directories namespaces.
 - Secure, sandboxed code validation pipelines.
 - Reviews and monetization systems for creators.
 
 ## Related Notes
+
 - [[Package Format]]
 - [[Security Model]]

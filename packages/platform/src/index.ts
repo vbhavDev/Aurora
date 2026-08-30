@@ -7,9 +7,10 @@ export function getMetadata() {
   const parsed = parseVersion(packageVersion);
   return {
     name: '@aurora/platform',
-    purpose: 'OS adaptation layer exposing core native API abstractions split into windows, linux, macos adapters.',
+    purpose:
+      'OS adaptation layer exposing core native API abstractions split into windows, linux, macos adapters.',
     version: packageVersion,
-    versionInfo: parsed
+    versionInfo: parsed,
   };
 }
 

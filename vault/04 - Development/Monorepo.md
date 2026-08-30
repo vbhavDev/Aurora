@@ -12,12 +12,15 @@ tags:
 # Monorepo
 
 ## Purpose
+
 Outline the structure, packages relationships, and compile configurations of the central Aurora repository.
 
 ## Scope
+
 Applies to the pnpm workspaces config, build paths, and developer tools.
 
 ## Repository Layout
+
 ```
 aurora/
 ├── hosts/              # Native bootstrap host wrappers
@@ -37,8 +40,10 @@ aurora/
 ```
 
 ## Future Expansion
+
 - Remote devcontainer workspace builds setups.
 
 ## References
+
 - [[System Architecture]]
 - [[Coding Standards]]

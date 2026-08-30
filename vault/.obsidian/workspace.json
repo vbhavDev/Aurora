@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "1a7127837da25065",
+        "id": "f810e2b53d0c7045",
         "type": "tabs",
         "children": [
           {
-            "id": "7b10770a99a169e7",
+            "id": "73bd0f84547c0e86",
             "type": "leaf",
             "state": {
               "type": "empty",
@@ -37,7 +37,9 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": false
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
               },
               "icon": "lucide-folder-closed",
               "title": "Files"
@@ -179,10 +181,19 @@
       "bases:Create new base": false
     }
   },
-  "active": "7b10770a99a169e7",
+  "active": "73bd0f84547c0e86",
   "lastOpenFiles": [
-    "2026-07-05.md",
+    "05 - Future/Roadmap.md",
+    "05 - Future/Mobile Application.md",
+    "00 - Overview/Project Goals.md",
+    "Untitled.base",
+    "05 - Future/Marketplace.md",
+    "05 - Future/Ideas.md",
+    "05 - Future/Cloud.md",
+    "05 - Future/AI.md",
+    "Home.md",
     "Untitled.canvas",
+    "2026-07-05.md",
     "scratch_fix_unused.py",
     "01 - Architecture/Rendering Architecture.md",
     "01 - Architecture/Platform Layer.md",
@@ -190,7 +201,6 @@
     "01 - Architecture/Architecture Decisions.md",
     "scratch_fix_build.py",
     "scratch_fix_tsconfig.py",
-    "Home.md",
     "scratch_fix_stubs.py",
     "scratch_scaffold_desktop.py",
     "scratch_scaffold_packages.py",
@@ -205,18 +215,10 @@
     "07 - Design/Component Guidelines.md",
     "07 - Design/Color System.md",
     "07 - Design/Accessibility.md",
-    "07 - Design",
     "06 - Research/Wallpaper Engine.md",
     "06 - Research/VS Code.md",
     "06 - Research/Unreal Engine.md",
     "06 - Research/Tauri.md",
-    "06 - Research/Rainmeter.md",
-    "06 - Research/Flutter.md",
-    "06 - Research/Electron.md",
-    "05 - Future/Roadmap.md",
-    "05 - Future/Marketplace.md",
-    "05 - Future/Ideas.md",
-    "05 - Future/Cloud.md",
-    "05 - Future/AI.md"
+    "06 - Research/Rainmeter.md"
   ]
 }

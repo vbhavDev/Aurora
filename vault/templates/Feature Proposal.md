@@ -2,14 +2,14 @@
 
 ## Metadata
 
-| Field          | Value        |
-| -------------- | ------------ |
-| **Status**     | Draft / Under Review / Accepted / Rejected / Deferred |
-| **Author**     | {{author}}   |
-| **Date**       | {{date}}     |
-| **Priority**   | Critical / High / Medium / Low |
-| **Milestone**  |              |
-| **Issue/PR**   |              |
+| Field         | Value                                                 |
+| ------------- | ----------------------------------------------------- |
+| **Status**    | Draft / Under Review / Accepted / Rejected / Deferred |
+| **Author**    | {{author}}                                            |
+| **Date**      | {{date}}                                              |
+| **Priority**  | Critical / High / Medium / Low                        |
+| **Milestone** |                                                       |
+| **Issue/PR**  |                                                       |
 
 ## Summary
 
@@ -40,9 +40,9 @@ High-level technical design. Reference relevant architecture docs.
 
 ### Affected Components
 
-| Component | Change Type | Description |
-| --------- | ----------- | ----------- |
-|           | New / Modified / Removed |   |
+| Component | Change Type              | Description |
+| --------- | ------------------------ | ----------- |
+|           | New / Modified / Removed |             |
 
 ## Alternatives Considered
 
@@ -60,15 +60,15 @@ High-level technical design. Reference relevant architecture docs.
 
 ### In Scope
 
-- 
+-
 
 ### Out of Scope
 
-- 
+-
 
 ### Dependencies
 
-- 
+-
 
 ### Risks
 
@@ -78,10 +78,10 @@ High-level technical design. Reference relevant architecture docs.
 
 ## Effort Estimate
 
-| Task | Estimate |
-| ---- | -------- |
-|      |          |
-| **Total** |     |
+| Task      | Estimate |
+| --------- | -------- |
+|           |          |
+| **Total** |          |
 
 ## Success Criteria
 

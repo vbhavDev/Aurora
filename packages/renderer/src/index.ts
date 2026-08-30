@@ -7,9 +7,10 @@ export function getMetadata() {
   const parsed = parseVersion(packageVersion);
   return {
     name: '@aurora/renderer',
-    purpose: 'GPU-accelerated desktop drawing canvas pipeline abstractions. Backend-independent, with zero direct graphics API bindings.',
+    purpose:
+      'GPU-accelerated desktop drawing canvas pipeline abstractions. Backend-independent, with zero direct graphics API bindings.',
     version: packageVersion,
-    versionInfo: parsed
+    versionInfo: parsed,
   };
 }
 

@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import {
   LifecycleManager,
   LifecycleTransitionError,
-  LifecycleConcurrencyError
+  LifecycleConcurrencyError,
 } from '../src/index';
 
 describe('LifecycleManager', () => {

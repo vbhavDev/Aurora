@@ -3,7 +3,7 @@ import {
   IServiceDescriptor,
   ServiceIdentifier,
   ServiceToken,
-  ILifecycle
+  ILifecycle,
 } from '@aurora/contracts';
 
 /**
@@ -84,7 +84,7 @@ function freezeDescriptor<T>(descriptor: IServiceDescriptor<T>): IServiceDescrip
     singleton: descriptor.singleton,
     tags: descriptor.tags,
     version: descriptor.version,
-    scope: descriptor.scope
+    scope: descriptor.scope,
   });
 }
 
@@ -101,12 +101,8 @@ export class ServiceRegistry implements IServiceRegistry {
   constructor(private readonly lifecycle?: ILifecycle) {
     if (this.lifecycle) {
       // Track event listener unsubscribes to prevent memory leaks on disposal
-      this._lifecycleListeners.push(
-        this.lifecycle.on('Shutdown', () => this.dispose())
-      );
-      this._lifecycleListeners.push(
-        this.lifecycle.on('BeforeStop', () => this.dispose())
-      );
+      this._lifecycleListeners.push(this.lifecycle.on('Shutdown', () => this.dispose()));
+      this._lifecycleListeners.push(this.lifecycle.on('BeforeStop', () => this.dispose()));
     }
   }
 
@@ -175,7 +171,7 @@ export class ServiceRegistry implements IServiceRegistry {
         singleton: options?.singleton ?? true,
         tags: options?.tags,
         version: options?.version,
-        scope: options?.scope
+        scope: options?.scope,
       };
     } else {
       const inputDesc = descriptorOrId as IServiceDescriptor<T>;
@@ -188,7 +184,7 @@ export class ServiceRegistry implements IServiceRegistry {
         singleton: inputDesc.singleton ?? true,
         tags: inputDesc.tags,
         version: inputDesc.version,
-        scope: inputDesc.scope
+        scope: inputDesc.scope,
       };
     }
 
@@ -234,7 +230,10 @@ export class ServiceRegistry implements IServiceRegistry {
     await this._unregisterInternal(id, descriptor);
   }
 
-  private _unregisterInternal<T>(id: ServiceIdentifier<T>, descriptor: IServiceDescriptor<T>): Promise<void> {
+  private _unregisterInternal<T>(
+    id: ServiceIdentifier<T>,
+    descriptor: IServiceDescriptor<T>
+  ): Promise<void> {
     this._descriptors.delete(id);
 
     // Return current active disposal promise if one is already running
@@ -271,8 +270,9 @@ export class ServiceRegistry implements IServiceRegistry {
   getAll(): ReadonlyArray<IServiceDescriptor<any>> {
     // Return a deeply frozen and sorted list of already-frozen current service descriptors
     return Object.freeze(
-      Array.from(this._descriptors.values())
-        .sort((a, b) => a.registrationOrder - b.registrationOrder)
+      Array.from(this._descriptors.values()).sort(
+        (a, b) => a.registrationOrder - b.registrationOrder
+      )
     );
   }
 
@@ -289,8 +289,9 @@ export class ServiceRegistry implements IServiceRegistry {
     this._lifecycleListeners.length = 0;
 
     // Dispose in reverse order of registration (dependencies first)
-    const descriptorsToDispose = Array.from(this._descriptors.values())
-      .sort((a, b) => b.registrationOrder - a.registrationOrder);
+    const descriptorsToDispose = Array.from(this._descriptors.values()).sort(
+      (a, b) => b.registrationOrder - a.registrationOrder
+    );
 
     this._descriptors.clear();
 
@@ -312,7 +313,7 @@ export class ServiceRegistry implements IServiceRegistry {
     if (remainingActive.length > 0) {
       const results = await Promise.allSettled(remainingActive);
       if (!firstError) {
-        const rejected = results.find(r => r.status === 'rejected');
+        const rejected = results.find((r) => r.status === 'rejected');
         if (rejected) {
           firstError = (rejected as PromiseRejectedResult).reason;
         }

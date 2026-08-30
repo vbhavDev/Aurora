@@ -14,7 +14,7 @@ export function getMetadata() {
     name: '@aurora/testing',
     purpose: 'Test execution drivers, simulation mock pipelines, and state emitters.',
     version: packageVersion,
-    versionInfo: parsed
+    versionInfo: parsed,
   };
 }
 

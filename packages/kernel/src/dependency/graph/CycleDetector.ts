@@ -32,7 +32,7 @@ export class CycleDetector {
             const cycleNodes = cycleNodeIds
               .map((id) => nodes.get(id))
               .filter((n): n is IDependencyNode => !!n);
-            
+
             if (cycleNodes.length > 0) {
               cycles.push({ nodes: cycleNodes });
             }
@@ -58,10 +58,10 @@ export class CycleDetector {
 
     for (const cycle of cycles) {
       if (cycle.nodes.length < 2) continue;
-      
+
       // The last node is the same as the first node. Remove the repeat for rotation.
       const pathNodes = cycle.nodes.slice(0, -1);
-      
+
       // Find the node with the minimum string ID
       let minIdx = 0;
       for (let i = 1; i < pathNodes.length; i++) {
@@ -69,12 +69,12 @@ export class CycleDetector {
           minIdx = i;
         }
       }
-      
+
       // Rotate pathNodes so minIdx is at the start
       const rotated = [...pathNodes.slice(minIdx), ...pathNodes.slice(0, minIdx)];
       // Append the first node at the end to close the cycle representation
       rotated.push(rotated[0]);
-      
+
       const cycleStr = rotated.map((n) => n.id).join('->');
       if (!seenCycleStrings.has(cycleStr)) {
         seenCycleStrings.add(cycleStr);

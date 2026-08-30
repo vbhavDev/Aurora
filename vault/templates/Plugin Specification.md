@@ -2,15 +2,15 @@
 
 ## Metadata
 
-| Field            | Value        |
-| ---------------- | ------------ |
-| **Version**      | 0.1.0        |
-| **Status**       | Draft / Review / Stable / Deprecated |
-| **Author**       | {{author}}   |
-| **Date**         | {{date}}     |
-| **Plugin ID**    |              |
-| **Category**     |              |
-| **Min Aurora Version** |        |
+| Field                  | Value                                |
+| ---------------------- | ------------------------------------ |
+| **Version**            | 0.1.0                                |
+| **Status**             | Draft / Review / Stable / Deprecated |
+| **Author**             | {{author}}                           |
+| **Date**               | {{date}}                             |
+| **Plugin ID**          |                                      |
+| **Category**           |                                      |
+| **Min Aurora Version** |                                      |
 
 ## Overview
 
@@ -29,9 +29,9 @@ Why is this plugin needed? What user need or gap does it address?
 
 ### Permissions Required
 
-| Permission     | Reason           |
-| -------------- | ---------------- |
-|                |                  |
+| Permission | Reason |
+| ---------- | ------ |
+|            |        |
 
 ## Architecture
 
@@ -103,15 +103,15 @@ Input → Processing → Output
 
 ### Unit Tests
 
-- 
+-
 
 ### Integration Tests
 
-- 
+-
 
 ### Manual QA Checklist
 
-- [ ] 
+- [ ]
 
 ## Examples
 

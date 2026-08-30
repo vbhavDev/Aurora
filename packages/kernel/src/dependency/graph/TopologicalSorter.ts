@@ -48,7 +48,7 @@ export class TopologicalSorter {
       orderedTokens.push(node.token);
 
       const targets = outgoingAdjacency.get(u) || new Set<string>();
-      
+
       // Sort targets lexicographically before decrementing to stabilize processing order
       const sortedTargets = Array.from(targets).sort();
 
@@ -77,4 +77,3 @@ export class TopologicalSorter {
     return Object.freeze(orderedTokens.reverse());
   }
 }
-
