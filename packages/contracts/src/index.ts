@@ -10,6 +10,8 @@ export * from './platform/INativeEvent';
 
 export * from './rendering/IRenderBackend';
 export * from './runtime/IWindow';
+export * from './runtime/IRuntimeContracts';
+export * from './runtime/IRuntimeEngine';
 export * from './config';
 export * from './services/IConfiguration';
 export * from './services/IConfigurationManager';

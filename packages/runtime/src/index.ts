@@ -1,5 +1,4 @@
 import { parseVersion } from '@aurora/shared';
-import { IWindow } from '@aurora/contracts';
 
 export const packageVersion = '0.1.0';
 
@@ -14,29 +13,10 @@ export function getMetadata() {
   };
 }
 
-export interface Workspace {
-  id: string;
-  name: string;
-  windows: IWindow[];
-}
-
-// TODO: Implement Active Workspace State management
-// TODO: Implement Active Scene Composition mapping
-// TODO: Implement Theme Variables manager
-
-export class WorkspaceManager {
-  private activeWorkspace: Workspace | null = null;
-
-  async loadWorkspace(id: string): Promise<Workspace> {
-    this.activeWorkspace = {
-      id,
-      name: 'Default Workspace',
-      windows: [],
-    };
-    return this.activeWorkspace;
-  }
-
-  getActiveWorkspace(): Workspace | null {
-    return this.activeWorkspace;
-  }
-}
+export * from './workspace/WorkspaceManager';
+export * from './scene/SceneManager';
+export * from './layer/LayerManager';
+export * from './component/DesktopComponentManager';
+export * from './theme/ThemeManager';
+export * from './window/WindowManager';
+export * from './AuroraRuntimeEngine';
