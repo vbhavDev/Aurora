@@ -11,10 +11,14 @@
             "id": "73bd0f84547c0e86",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "04 - Development/Implementation Roadmap.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "Implementation Roadmap"
             }
           }
         ]
@@ -183,6 +187,14 @@
   },
   "active": "73bd0f84547c0e86",
   "lastOpenFiles": [
+    "04 - Development/Git Workflow.md",
+    "04 - Development/Contributing.md",
+    "04 - Development/Coding Standards.md",
+    "04 - Development/Monorepo.md",
+    "04 - Development/Release Process.md",
+    "templates/Architecture Decision Record.md",
+    "templates/API Specification.md",
+    "Home.md",
     "templates/Theme Specification.md",
     "templates/Scene Specification.md",
     "templates/Release Notes.md",
@@ -191,13 +203,10 @@
     "templates/Feature Proposal.md",
     "templates/Component Specification.md",
     "templates/Bug Investigation.md",
-    "templates/Architecture Decision Record.md",
-    "templates/API Specification.md",
     "templates",
     "architecture/adr/ADR-0004-kernel-service-model.md",
     "architecture/adr",
     "architecture",
-    "Home.md",
     "2026-08-30.md",
     "07 - Design/UX Principles.md",
     "07 - Design/Typography.md",
@@ -208,11 +217,6 @@
     "07 - Design/Accessibility.md",
     "07 - Design",
     "06 - Research/Wallpaper Engine.md",
-    "06 - Research/VS Code.md",
-    "06 - Research/Unreal Engine.md",
-    "06 - Research/Rainmeter.md",
-    "06 - Research/Tauri.md",
-    "06 - Research/Flutter.md",
     "06 - Research",
     "05 - Future",
     "04 - Development",

@@ -7,19 +7,23 @@ export function getMetadata() {
   return {
     name: '@aurora/sdk',
     purpose:
-      'Framework-independent developer API and contract bindings for building Aurora modules and hosts integrations.',
+      'Framework-independent developer API and contract bindings for building Aurora modules, plugins, themes, and extensions.',
     version: packageVersion,
     versionInfo: parsed,
   };
 }
 
-// Framework independent exports and extension contract points
-export interface ComponentManifest {
-  name: string;
-  version: string;
-  permissions: string[];
-}
+// Component SDK
+export * from './component/ComponentTypes';
+export * from './component/ComponentValidator';
 
-export interface IComponentFactory {
-  create(manifest: ComponentManifest): any;
-}
+// Plugin SDK
+export * from './plugin/PluginTypes';
+export * from './plugin/SandboxFileSystem';
+
+// Theme SDK
+export * from './theme/ThemeSDK';
+
+// Packaging & Format SDK
+export * from './packaging/PackageValidator';
+export * from './packaging/PackageBundler';

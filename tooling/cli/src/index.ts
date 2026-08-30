@@ -1,13 +1,10 @@
-// @aurora/cli entrypoint
-// Initial stub. Business logic will be implemented in future milestones.
-
 import { parseVersion } from '@aurora/shared';
+import { initProject, InitOptions } from './commands/init';
+import { lintProject } from './commands/lint';
+import { packProject } from './commands/pack';
 
 export const packageVersion = '0.1.0';
 
-/**
- * Returns package metadata descriptor.
- */
 export function getMetadata() {
   const parsed = parseVersion(packageVersion);
   return {
@@ -19,8 +16,73 @@ export function getMetadata() {
   };
 }
 
-// Public API signatures for future reference:
-/*
-export function parseCLIArgs(args: string[]): Promise<void>;
-export function packageComponent(sourceDir: string, outputZip: string): Promise<boolean>;
-*/
+export * from './commands/init';
+export * from './commands/lint';
+export * from './commands/pack';
+
+export async function runCLI(args: string[]): Promise<number> {
+  const command = args[0];
+
+  if (!command || command === '--help' || command === '-h') {
+    console.log(`
+Aurora CLI v${packageVersion}
+
+Usage:
+  aurora-cli init [component|plugin|theme] --name <name>
+  aurora-cli lint [--dir <path>]
+  aurora-cli pack --source <dir> --output <file.aurora>
+`);
+    return 0;
+  }
+
+  if (command === 'init') {
+    const typeArg = (args[1] || 'component') as InitOptions['type'];
+    let name = 'my-aurora-extension';
+    const nameIdx = args.indexOf('--name');
+    if (nameIdx !== -1 && args[nameIdx + 1]) {
+      name = args[nameIdx + 1];
+    }
+    const createdDir = initProject({ type: typeArg, name });
+    console.log(`Scaffolded ${typeArg} project '${name}' in '${createdDir}'.`);
+    return 0;
+  }
+
+  if (command === 'lint') {
+    let dir = process.cwd();
+    const dirIdx = args.indexOf('--dir');
+    if (dirIdx !== -1 && args[dirIdx + 1]) {
+      dir = args[dirIdx + 1];
+    }
+    const result = lintProject(dir);
+    if (result.valid) {
+      console.log(`Manifest linting passed successfully.`);
+      return 0;
+    }
+    console.error(`Manifest linting failed:\n- ${result.errors.join('\n- ')}`);
+    return 1;
+  }
+
+  if (command === 'pack') {
+    let sourceDir = process.cwd();
+    let outputPath = 'extension.aurora';
+    const srcIdx = args.indexOf('--source');
+    if (srcIdx !== -1 && args[srcIdx + 1]) {
+      sourceDir = args[srcIdx + 1];
+    }
+    const outIdx = args.indexOf('--output');
+    if (outIdx !== -1 && args[outIdx + 1]) {
+      outputPath = args[outIdx + 1];
+    }
+    try {
+      await packProject({ sourceDir, outputPath });
+      console.log(`Packed extension successfully to '${outputPath}'.`);
+      return 0;
+    } catch (err) {
+      console.error(`Packaging failed: ${(err as Error).message || err}`);
+      return 1;
+    }
+  }
+
+  console.error(`Unknown command: ${command}`);
+  return 1;
+}
