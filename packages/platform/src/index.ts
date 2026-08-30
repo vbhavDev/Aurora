@@ -18,3 +18,4 @@ export * from './core';
 export * from './windows';
 export * from './linux';
 export * from './macos';
+export * from './mock/MockPlatformAdapter';

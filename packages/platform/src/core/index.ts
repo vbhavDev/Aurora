@@ -1,7 +1,5 @@
-import { IPlatformWindow, WindowOptions, IDisplay } from '@aurora/contracts';
-
-export interface IPlatformAdapter {
-  name: string;
-  getDisplays(): IDisplay[];
-  createWindow(options: WindowOptions): IPlatformWindow;
-}
+export * from './IPlatformAdapter';
+export * from './PlatformWindowBase';
+export * from './DisplayManager';
+export * from './NativeEventRouter';
+export * from './PlatformFactory';

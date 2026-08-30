@@ -6,6 +6,8 @@ export * from './logging/ILogger';
 export * from './lifecycle/ILifecycle';
 export * from './platform/IPlatformWindow';
 export * from './platform/IDisplay';
+export * from './platform/INativeEvent';
+
 export * from './rendering/IRenderBackend';
 export * from './runtime/IWindow';
 export * from './config';
