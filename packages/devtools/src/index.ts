@@ -1,6 +1,3 @@
-// @aurora/devtools entrypoint
-// Initial stub. Business logic will be implemented in future milestones.
-
 import { parseVersion } from '@aurora/shared';
 
 export const packageVersion = '0.1.0';
@@ -18,7 +15,8 @@ export function getMetadata() {
   };
 }
 
-// Public API signatures for future reference:
-/*
-export class TelemetryPanel { mount(container: any): void; unmount(): void; getMetrics(): { fps: number; memory: number; }; }
-*/
+export * from './hotreload/HotReloadEngine';
+export * from './bridge/DevToolsBridge';
+export * from './overlay/DebugOverlay';
+export * from './profiling/PerformanceProfiler';
+export * from './logging/LogConsole';

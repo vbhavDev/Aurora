@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import * as fs from 'fs';
 import * as path from 'path';
-import { initProject, lintProject, packProject } from '../src/index';
+import { initProject, lintProject, packProject, devProject } from '../src/index';
 
 describe('Aurora CLI Commands', () => {
   const tmpDir = path.join(__dirname, '__tmp_cli_test__');
@@ -60,5 +60,20 @@ describe('Aurora CLI Commands', () => {
 
     expect(success).toBe(true);
     expect(fs.existsSync(outputAurora)).toBe(true);
+  });
+
+  it('should start and stop a dev session for a scaffolded project', async () => {
+    const target = path.join(tmpDir, 'dev-widget');
+    initProject({
+      type: 'component',
+      name: 'Dev Widget',
+      targetDir: target,
+    });
+
+    const session = await devProject({ projectDir: target });
+    expect(session).toBeDefined();
+    expect(session.devToolsBridge.isConnected()).toBe(true);
+    session.stop();
+    expect(session.devToolsBridge.isConnected()).toBe(false);
   });
 });

@@ -2,6 +2,7 @@ import { parseVersion } from '@aurora/shared';
 import { initProject, InitOptions } from './commands/init';
 import { lintProject } from './commands/lint';
 import { packProject } from './commands/pack';
+import { devProject } from './commands/dev';
 
 export const packageVersion = '0.1.0';
 
@@ -19,6 +20,7 @@ export function getMetadata() {
 export * from './commands/init';
 export * from './commands/lint';
 export * from './commands/pack';
+export * from './commands/dev';
 
 export async function runCLI(args: string[]): Promise<number> {
   const command = args[0];
@@ -31,6 +33,7 @@ Usage:
   aurora-cli init [component|plugin|theme] --name <name>
   aurora-cli lint [--dir <path>]
   aurora-cli pack --source <dir> --output <file.aurora>
+  aurora-cli dev [--dir <path>]
 `);
     return 0;
   }
@@ -79,6 +82,23 @@ Usage:
       return 0;
     } catch (err) {
       console.error(`Packaging failed: ${(err as Error).message || err}`);
+      return 1;
+    }
+  }
+
+  if (command === 'dev') {
+    let dir = process.cwd();
+    const dirIdx = args.indexOf('--dir');
+    if (dirIdx !== -1 && args[dirIdx + 1]) {
+      dir = args[dirIdx + 1];
+    }
+    try {
+      const session = await devProject({ projectDir: dir });
+      console.log(`Development server running. Press Ctrl+C to stop.`);
+      session.stop();
+      return 0;
+    } catch (err) {
+      console.error(`Development server failed: ${(err as Error).message || err}`);
       return 1;
     }
   }

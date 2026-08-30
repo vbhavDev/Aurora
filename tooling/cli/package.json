@@ -16,7 +16,8 @@
   "dependencies": {
     "@aurora/shared": "workspace:*",
     "@aurora/contracts": "workspace:*",
-    "@aurora/sdk": "workspace:*"
+    "@aurora/sdk": "workspace:*",
+    "@aurora/devtools": "workspace:*"
   },
   "devDependencies": {
     "@aurora/tsconfig": "workspace:*",
