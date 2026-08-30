@@ -11,6 +11,7 @@ export interface IComponentManifest {
   version: string;
   author?: string;
   description?: string;
+  category?: string;
   permissions: string[];
   entry: string;
   dimensions: ComponentDimensions;
@@ -24,18 +25,38 @@ export interface IComponentContext {
   onEvent: (topic: string, handler: (data: unknown) => void) => () => void;
 }
 
-export abstract class BaseComponent {
+export abstract class BaseComponent<TConfig = any> {
+  protected manifest: IComponentManifest;
   protected context: IComponentContext;
 
-  constructor(context: IComponentContext) {
-    this.context = context;
+  constructor(manifest: IComponentManifest, context?: Partial<IComponentContext>) {
+    this.manifest = manifest;
+    const defaultConfig = this.getDefaultConfig();
+    this.context = {
+      componentId: manifest.id,
+      config: { ...defaultConfig, ...(context?.config || {}) },
+      emitEvent: context?.emitEvent || (() => {}),
+      onEvent: context?.onEvent || (() => () => {}),
+    };
   }
 
-  abstract mount(): Promise<void>;
-  abstract unmount(): Promise<void>;
+  protected getDefaultConfig(): TConfig {
+    return {} as TConfig;
+  }
+
+  public getManifest(): IComponentManifest {
+    return this.manifest;
+  }
+
+  public getConfig(): TConfig {
+    return this.context.config as TConfig;
+  }
+
+  public async mount(): Promise<void> {}
+  public async unmount(): Promise<void> {}
   abstract render(): unknown;
 
-  public updateConfig(newConfig: Record<string, unknown>): void {
+  public updateConfig(newConfig: Partial<TConfig>): void {
     this.context.config = { ...this.context.config, ...newConfig };
   }
 }
